@@ -1,64 +1,230 @@
 {
-    "articles": [
+  "articles": [
+    {
+      "id": "soil-100",
+      "date": "2026-12",
+      "image": "",
+      "category": {
+        "ja": "採択・助成",
+        "en": "Selection & grant support"
+      },
+      "links": [
         {
-            "id": "nextinnovator",
-            "date": "2024-10",
-            "image": "",
-            "ja": {
-                "title": "経済産業省主催「始動 Next Innovator」に採択",
-                "summary": "次世代イノベーター育成プログラム「始動 Next Innovator」にWithU AIが採択されました。",
-                "content": "経済産業省が主催する次世代イノベーター育成プログラム「始動 Next Innovator」において、WithU AIが採択企業として選出されました。本プログラムを通じて、グローバル展開を視野に入れた事業開発を加速させてまいります。"
-            },
-            "en": {
-                "title": "Selected for \"METI J-Startup Next Innovator Program\"",
-                "summary": "WithU AI has been selected for the Next Innovator Program, a next-generation innovator development initiative by METI.",
-                "content": "WithU AI has been selected as a participating company in the Next Innovator Program, a next-generation innovator development initiative organized by the Ministry of Economy, Trade and Industry (METI). Through this program, we will accelerate our business development with a focus on global expansion."
-            }
-        },
-        {
-            "id": "aptwomen",
-            "date": "2024-09",
-            "image": "",
-            "ja": {
-                "title": "「APT Women」9期生に選出",
-                "summary": "東京都女性ベンチャー成長促進事業「APT Women」の9期生としてWithU AIが選出されました。",
-                "content": "東京都が主催する女性ベンチャー成長促進事業「APT Women」の9期生として、WithU AIが選出されました。本プログラムを通じて、事業成長に必要なネットワーク構築とスキル向上を図ってまいります。"
-            },
-            "en": {
-                "title": "Chosen for \"APT Women\" 9th Cohort",
-                "summary": "WithU AI has been selected for the 9th cohort of APT Women, Tokyo Metropolitan Government's Women's Venture Growth Promotion Program.",
-                "content": "WithU AI has been selected for the 9th cohort of APT Women, a women's venture growth promotion program organized by the Tokyo Metropolitan Government. Through this program, we will focus on building essential networks and enhancing skills necessary for business growth."
-            }
-        },
-        {
-            "id": "nedo",
-            "date": "2024-04",
-            "image": "",
-            "ja": {
-                "title": "NEDOディープテック支援事業に採択",
-                "summary": "NEDOの「研究開発型スタートアップ支援事業（NEP）開拓コース」にWithU AIが採択されました。",
-                "content": "国立研究開発法人新エネルギー・産業技術総合開発機構（NEDO）の「研究開発型スタートアップ支援事業（NEP）開拓コース」に採択されました。本支援を通じて、革新的な技術開発をさらに加速させてまいります。"
-            },
-            "en": {
-                "title": "Selected for NEDO Deep Tech Support Program",
-                "summary": "WithU AI has been selected for NEDO's R&D-oriented Startup Support Program (NEP) Pioneer Course.",
-                "content": "WithU AI has been selected for the R&D-oriented Startup Support Program (NEP) Pioneer Course by the New Energy and Industrial Technology Development Organization (NEDO). Through this support, we will further accelerate our innovative technology development."
-            }
-        },
-        {
-            "id": "jstartup",
-            "date": "2024-11",
-            "image": "",
-            "ja": {
-                "title": "J-Startup女性起業家コースに採択",
-                "summary": "経済産業省主催のJ-Startup女性起業家コース「Women's Startup Lab's」にWithU AIが採択されました。",
-                "content": "経済産業省が主催するJ-Startup女性起業家コース「Women's Startup Lab's」において、WithU AIが採択されました。本プログラムを通じて、グローバルな視点でのビジネス展開を加速させてまいります。"
-            },
-            "en": {
-                "title": "Selected for J-Startup Women Entrepreneur Course",
-                "summary": "WithU AI has been selected for the Women's Startup Lab's Program, part of METI's J-Startup initiative for women entrepreneurs.",
-                "content": "WithU AI has been selected for the Women's Startup Lab's Program, which is part of the J-Startup initiative for women entrepreneurs organized by METI. Through this program, we will accelerate our business development from a global perspective."
-            }
+          "url": "https://prtimes.jp/main/html/rd/p/000000035.000114666.html",
+          "ja": "公益財団法人Soilの採択発表",
+          "en": "Selection announcement by Soil Foundation (Japanese)"
         }
-    ]
-} 
+      ],
+      "ja": {
+        "title": "公益財団法人Soil「Soil 100」に採択",
+        "summary": "With Uは、公益財団法人Soilの助成プログラム「Soil 100」に採択されました。250件超の応募から選ばれた10組の一社として、助成と伴走支援を受けながら、発達障害・ダウン症のある子どもと家族の孤立や支援格差の解消に取り組みます。",
+        "content": "With Uは、公益財団法人Soilの助成プログラム「Soil 100」に採択されました。250件超の応募から選ばれた10組の一社として、助成と伴走支援を受けながら、発達障害・ダウン症のある子どもと家族の孤立や支援格差の解消に取り組みます。"
+      },
+      "en": {
+        "title": "Selected for Soil Foundation’s Soil 100 programme",
+        "summary": "With U was selected for Soil Foundation’s Soil 100 grant programme as one of 10 recipients from more than 250 applications. With grant funding and mentoring, we will work to reduce isolation and gaps in support for children with developmental disabilities or Down syndrome and their families.",
+        "content": "With U was selected for Soil Foundation’s Soil 100 grant programme as one of 10 recipients from more than 250 applications. With grant funding and mentoring, we will work to reduce isolation and gaps in support for children with developmental disabilities or Down syndrome and their families."
+      }
+    },
+    {
+      "id": "women-on-the-rise",
+      "date": "2026-11",
+      "image": "",
+      "ja": {
+        "title": "Women on the Riseに採択、欧州派遣の最終3社に選出",
+        "summary": "2026年11月、欧州展開を支援するWomen on the Riseの最終3社の一社としてドイツへ渡航しました。ベルリンでは、副市長兼経済・エネルギー・公営企業担当大臣のFranziska Giffey氏に、HugMapの取り組みを紹介しました。また、AsiaBerlin Summit 2026に出展し、来場者にHugMapを紹介しました。",
+        "content": "2026年11月、欧州展開を支援するWomen on the Riseの最終3社の一社としてドイツへ渡航しました。ベルリンでは、副市長兼経済・エネルギー・公営企業担当大臣のFranziska Giffey氏に、HugMapの取り組みを紹介しました。また、AsiaBerlin Summit 2026に出展し、来場者にHugMapを紹介しました。"
+      },
+      "en": {
+        "title": "Women on the Rise: selected among three finalists for the European delegation",
+        "summary": "In November 2026, With U travelled to Germany as one of three finalists in Women on the Rise. In Berlin, we introduced HugMap to Franziska Giffey, Mayor of Berlin and Senator for Economic Affairs, Energy and Public Enterprises. We also exhibited at AsiaBerlin Summit 2026, introducing HugMap to visitors.",
+        "content": "In November 2026, With U travelled to Germany as one of three finalists in Women on the Rise. In Berlin, we introduced HugMap to Franziska Giffey, Mayor of Berlin and Senator for Economic Affairs, Energy and Public Enterprises. We also exhibited at AsiaBerlin Summit 2026, introducing HugMap to visitors."
+      },
+      "links": [
+        {
+          "url": "https://www.women-on-the-rise.com/",
+          "ja": "プログラム公式サイト",
+          "en": "Programme website"
+        }
+      ],
+      "category": {
+        "ja": "採択・海外活動",
+        "en": "Selection & international activities"
+      },
+      "photos": [
+        {
+          "src": "/assets/images/news/berlin-service-introduction.png",
+          "width": 1445,
+          "height": 963,
+          "caption": {
+            "ja": "Franziska Giffey氏にHugMapを紹介",
+            "en": "Introducing HugMap to Franziska Giffey"
+          }
+        },
+        {
+          "src": "/assets/images/news/asiaberlin-summit-exhibition.png",
+          "width": 1279,
+          "height": 963,
+          "caption": {
+            "ja": "AsiaBerlin Summit 2026でのHugMap展示",
+            "en": "HugMap at AsiaBerlin Summit 2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "berlin-loves-you",
+      "date": "2026-11",
+      "image": "",
+      "category": {
+        "ja": "メディア掲載",
+        "en": "In the media"
+      },
+      "links": [
+        {
+          "url": "https://berlinlovesyou.com/hugmap-app/",
+          "ja": "BERLIN LOVES YOUの記事を読む（英語）",
+          "en": "Read the feature on BERLIN LOVES YOU"
+        }
+      ],
+      "ja": {
+        "title": "BERLIN LOVES YOUにHugMapのインタビュー掲載",
+        "summary": "2026年11月14日、ベルリンのメディアBERLIN LOVES YOUにHugMapが紹介されました。代表の温ていの子育て経験を起点に、日々の小さな成長を記録し、家族や支援者と共有する取り組みが取り上げられています。",
+        "content": "2026年11月14日、ベルリンのメディアBERLIN LOVES YOUにHugMapが紹介されました。代表の温ていの子育て経験を起点に、日々の小さな成長を記録し、家族や支援者と共有する取り組みが取り上げられています。"
+      },
+      "en": {
+        "title": "HugMap featured in BERLIN LOVES YOU",
+        "summary": "On 14 November 2026, BERLIN LOVES YOU published a feature on HugMap. The article explores founder Ting Wen’s experience as a parent and how HugMap helps families record small steps in their child’s development and share them with the people supporting them.",
+        "content": "On 14 November 2026, BERLIN LOVES YOU published a feature on HugMap. The article explores founder Ting Wen’s experience as a parent and how HugMap helps families record small steps in their child’s development and share them with the people supporting them."
+      }
+    },
+    {
+      "id": "masschallenge",
+      "date": "2026",
+      "image": "/assets/images/news/masschallenge-withu-edited.webp",
+      "ja": {
+        "title": "MassChallenge 2026 Healthcare & Life Sciences Tractionに採択",
+        "summary": "With Uは、MassChallengeの2026年Healthcare & Life Sciences Tractionプログラムに採択されました。バイオテクノロジー、医療機器、デジタルヘルス分野の41社からなるコホートに参加しています。",
+        "content": "With Uは、MassChallengeの2026年Healthcare & Life Sciences Tractionプログラムに採択されました。バイオテクノロジー、医療機器、デジタルヘルス分野の41社からなるコホートに参加しています。"
+      },
+      "en": {
+        "title": "Selected for MassChallenge’s 2026 Healthcare & Life Sciences Traction Program",
+        "summary": "With U was selected for MassChallenge’s 2026 Healthcare & Life Sciences Traction Program, joining a cohort of 41 startups across biotechnology, medical technology and digital health.",
+        "content": "With U was selected for MassChallenge’s 2026 Healthcare & Life Sciences Traction Program, joining a cohort of 41 startups across biotechnology, medical technology and digital health."
+      },
+      "links": [
+        {
+          "url": "https://masschallenge.org/articles/healthcare-life-sciences-traction-cohort-2026/",
+          "ja": "MassChallenge公式の採択企業一覧",
+          "en": "Official MassChallenge cohort announcement"
+        }
+      ]
+    },
+    {
+      "id": "co-cial-impact",
+      "date": "2025-11",
+      "image": "",
+      "ja": {
+        "title": "東京都「TOKYO Co-cial IMPACT」に採択",
+        "summary": "東京都のTOKYO Co-cial IMPACTアクセラレーションプログラム「インパクトデザインコース」に採択されました。東京都の報道発表にWith U株式会社が掲載されています。",
+        "content": "東京都のTOKYO Co-cial IMPACTアクセラレーションプログラム「インパクトデザインコース」に採択されました。東京都の報道発表にWith U株式会社が掲載されています。"
+      },
+      "en": {
+        "title": "Selected for TOKYO Co-cial IMPACT",
+        "summary": "With U was selected for the Impact Design Course of the Tokyo Metropolitan Government’s TOKYO Co-cial IMPACT acceleration programme. With U is listed in the government’s official announcement.",
+        "content": "With U was selected for the Impact Design Course of the Tokyo Metropolitan Government’s TOKYO Co-cial IMPACT acceleration programme. With U is listed in the government’s official announcement."
+      },
+      "links": [
+        {
+          "url": "https://www.metro.tokyo.lg.jp/information/press/2025/11/2025110611",
+          "ja": "東京都の採択企業発表",
+          "en": "Tokyo Metropolitan Government announcement (Japanese)"
+        }
+      ]
+    },
+    {
+      "id": "jstartup",
+      "date": "2024-11",
+      "image": "",
+      "ja": {
+        "title": "J-StarX 女性起業家コースに採択",
+        "summary": "代表の温ていが、J-StarXの女性起業家コース（Women’s Startup Lab）に採択されました。",
+        "content": "代表の温ていが、J-StarXの女性起業家コース（Women’s Startup Lab）に採択されました。"
+      },
+      "en": {
+        "title": "Selected for the J-StarX Women Entrepreneurs Course",
+        "summary": "Founder Ting Wen was selected for the J-StarX Women Entrepreneurs Course delivered by Women’s Startup Lab.",
+        "content": "Founder Ting Wen was selected for the J-StarX Women Entrepreneurs Course delivered by Women’s Startup Lab."
+      },
+      "links": [
+        {
+          "url": "https://www.amelias.jp/jstarx",
+          "ja": "運営者のコース紹介",
+          "en": "Course information from the programme operator"
+        }
+      ]
+    },
+    {
+      "id": "nextinnovator",
+      "date": "2024-10",
+      "image": "",
+      "ja": {
+        "title": "経済産業省主催「始動 Next Innovator」に採択",
+        "summary": "次世代イノベーター育成プログラム「始動 Next Innovator」にWith Uが採択されました。",
+        "content": "経済産業省が主催する次世代イノベーター育成プログラム「始動 Next Innovator」において、With Uが採択企業として選出されました。本プログラムを通じて、グローバル展開を視野に入れた事業開発を加速させてまいります。"
+      },
+      "en": {
+        "title": "Selected for Shido Next Innovator 2024",
+        "summary": "With U has been selected for the Next Innovator Program, a next-generation innovator development initiative by METI.",
+        "content": "With U has been selected as a participating company in the Next Innovator Program, a next-generation innovator development initiative organized by the Ministry of Economy, Trade and Industry (METI). Through this program, we will accelerate our business development with a focus on global expansion."
+      },
+      "links": []
+    },
+    {
+      "id": "aptwomen",
+      "date": "2024-09",
+      "image": "/assets/images/news/apt-women-participation.png",
+      "ja": {
+        "title": "「APT Women」9期生に選出",
+        "summary": "東京都女性ベンチャー成長促進事業「APT Women」の9期生としてWith Uが選出されました。",
+        "content": "東京都が主催する女性ベンチャー成長促進事業「APT Women」の9期生として、With Uが選出されました。本プログラムを通じて、事業成長に必要なネットワーク構築とスキル向上を図ってまいります。"
+      },
+      "en": {
+        "title": "Chosen for \"APT Women\" 9th Cohort",
+        "summary": "With U has been selected for the 9th cohort of APT Women, Tokyo Metropolitan Government's Women's Venture Growth Promotion Program.",
+        "content": "With U has been selected for the 9th cohort of APT Women, a women's venture growth promotion program organized by the Tokyo Metropolitan Government. Through this program, we will focus on building essential networks and enhancing skills necessary for business growth."
+      },
+      "links": [
+        {
+          "url": "https://01booster.co.jp/news/accelerator/3990",
+          "ja": "運営事務局の第9期受講生発表",
+          "en": "Official ninth-cohort announcement (Japanese)"
+        }
+      ],
+      "imageWidth": 725,
+      "imageHeight": 963
+    },
+    {
+      "id": "nedo",
+      "date": "2024-04",
+      "image": "",
+      "ja": {
+        "title": "NEDO「NEP 開拓コース」に採択",
+        "summary": "代表の温ていが2024年度NEP開拓コースのFRに採択されました。NEDOの採択者一覧に活動テーマ「With U」が掲載されています。",
+        "content": "代表の温ていが2024年度NEP開拓コースのFRに採択されました。NEDOの採択者一覧に活動テーマ「With U」が掲載されています。"
+      },
+      "en": {
+        "title": "Selected for NEDO’s 2024 NEP Pioneer Course",
+        "summary": "Founder Ting Wen was selected as a Front Runner in NEDO’s 2024 NEP Pioneer Course. The official list names With U as her project.",
+        "content": "Founder Ting Wen was selected as a Front Runner in NEDO’s 2024 NEP Pioneer Course. The official list names With U as her project."
+      },
+      "links": [
+        {
+          "url": "https://www.nedo.go.jp/koubo/CA3_100437.html",
+          "ja": "NEDOの2024年度採択結果",
+          "en": "NEDO’s official 2024 selection announcement (Japanese)"
+        }
+      ]
+    }
+  ]
+}

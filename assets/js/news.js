@@ -58,19 +58,22 @@ async function generateNewsDetail() {
     const articleHtml = `
         <time datetime="${article.date}">${formatDate(article.date, lang)}</time>
         <h1>${content.title}</h1>
-        ${article.image ? `<img src="${article.image}" alt="${content.title}" class="article-image">` : ''}
+        ${article.image ? `<figure><img src="${article.image}" alt="${content.title}" class="article-image">${article.imageCaption ? `<figcaption>${article.imageCaption[lang === 'ja' ? 'ja' : 'en']}</figcaption>` : ''}</figure>` : ''}
+        ${(article.photos || []).map(photo => `<figure><img src="${photo.src}" alt="${photo.caption[lang === 'ja' ? 'ja' : 'en']}" class="article-image" width="${photo.width}" height="${photo.height}"><figcaption>${photo.caption[lang === 'ja' ? 'ja' : 'en']}</figcaption></figure>`).join('')}
         <div class="article-text">
             <p>${content.content}</p>
+            ${(article.links || []).map(link => `<p><a href="${link.url}" target="_blank" rel="noopener noreferrer">${link[lang === 'ja' ? 'ja' : 'en']}</a></p>`).join('')}
         </div>
     `;
     articleContent.innerHTML = articleHtml;
 
     // タイトルを更新
-    document.title = `${content.title} - WithU AI`;
+    document.title = `${content.title} - With U`;
 }
 
 // 日付のフォーマット
 function formatDate(dateStr, lang) {
+    if (/^\d{4}$/.test(dateStr)) return lang === 'ja' ? `${dateStr}年` : dateStr;
     const [year, month] = dateStr.split('-');
     return lang === 'ja' 
         ? `${year}年${month}月`
