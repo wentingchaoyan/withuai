@@ -45,6 +45,8 @@ h2.sec{font-size:16px;margin:26px 0 12px}
 .topics button:hover{border-color:var(--purple)}
 .topics button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:white}
 .topics button:focus-visible,.tile:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.related-labels{font-size:13px;color:var(--purple);margin:14px 0 6px}
+.gsec.related .gh{border-color:var(--purple)}
 .gh small{color:var(--purple);margin-left:8px;font-size:12px;font-weight:600;white-space:nowrap}
 .tile[data-p="social_worker"]{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:9px;flex-wrap:wrap}
 .tile[data-p="social_worker"] .tn{margin-top:0}
@@ -153,6 +155,7 @@ function card(x) {
   return `<div class="qa"><div class="q" onclick="this.parentNode.classList.toggle('open')">
       <span class="av"><img src="${AV(x.persona)}" alt=""></span><span>${esc(x.question)}</span><span class="car">▶</span></div>
     <div class="a">${x.media_url ? `<img class="qimg" src="${x.media_url}" alt="${esc(x.question)} illustration" loading="lazy">` : ""}${md(x.answer)}
+      ${relatedLabels(x)}
       <div class="meta">
         <span class="who">${m[0]} (${m[2]})</span>
         ${badge}

@@ -37,7 +37,7 @@ REUSE_EXISTING = os.environ.get("FAQ_REUSE_EXISTING", "0") == "1"
 # 先輩保護者（体験談）は既定で ja のみ含める
 INCLUDE_PEER = os.environ.get("FAQ_INCLUDE_PEER", "1" if LANG == "ja" else "0") == "1"
 
-SELECT = ("faq_code,canonical_faq_code,translation_status,persona,question,answer,is_supervised,origin,source_urls,media_path,category_l1,category_l2,category_l3,"
+SELECT = ("faq_code,faq_category_id,related_faq_category_ids,canonical_faq_code,translation_status,persona,question,answer,is_supervised,origin,source_urls,media_path,category_l1,category_l2,category_l3,"
           f"faq_category(name_l1_{LANG},name_l2_{LANG},name_l3_{LANG},order_id)")
 # INCLUDE_PEER のときは blog由来も一旦取得し、Python側で先輩保護者だけ残す
 origin_clause = "" if INCLUDE_PEER else "&origin=neq.blog"
@@ -111,16 +111,33 @@ if not REUSE_EXISTING and any(r.get("category_order") is None for r in rows):
         sys.exit("Production category order unavailable. Refusing to publish incomplete sections.")
     print("Using localized FAQ categories where the master is unavailable.")
 
+# Resolve secondary topics with the same public, localized labels as primary
+# topics. Never publish internal IDs or link to another specialist's sections.
+if not REUSE_EXISTING:
+    topics = {(r["persona"], r["faq_category_id"]): r["category_l2"] for r in rows}
+    for r in rows:
+        r.pop("faq_category_id")
+        ids = r.pop("related_faq_category_ids")
+        if not ids:
+            continue
+        labels = [topics.get((r["persona"], key)) for key in ids]
+        if None in labels or len(set(labels)) != len(ids) or r["category_l2"] in labels:
+            sys.exit(f"Invalid related topic for {r['faq_code']}")
+        r["related_topics"] = labels
+
 # Interleave complete sections across specialists on the unfiltered first page.
 # Within each specialist, follow the bilingual category master across L1 sources.
 def order_sections(rows):
     by_persona = {}
-    first_questions = ("FAQ-I010", "FAQ-I011", "FAQ-I033", "FAQ-I027", "FAQ-I007", "FAQ-I003", "FAQ-I008")
+    first_questions = ("FAQ-I010", "FAQ-I011", "FAQ-I020", "FAQ-I033", "FAQ-I016",
+                       "FAQ-I007", "FAQ-I009", "FAQ-I018", "FAQ-I017")
     for row in rows:
         key = (row.get("category_l2"), row.get("category_l3"))
         by_persona.setdefault(row["persona"], {}).setdefault(key, []).append(row)
     def position(group):
-        return min(r.get("category_order") or 999999 for r in group)
+        fallback = min((first_questions.index(r["faq_code"]) for r in group
+                        if r["faq_code"] in first_questions), default=999999)
+        return min(r.get("category_order") or (2067 + fallback) for r in group)
     queues = [sorted(groups.values(), key=position) for groups in by_persona.values()]
     queues.sort(key=lambda queue: position(queue[0]))
     result = []
@@ -201,6 +218,11 @@ def build_faq_detail(row, lang, has_translation):
     source_html = " · ".join(sources) if sources else ("ページ内に記載された監修情報に基づきます" if is_ja else "See the review information on this page")
     if row.get("pending_review") and not sources:
         source_html = "個別の出典リンクはありません" if is_ja else "No individual source links listed"
+    related_html = ""
+    if row.get("related_topics"):
+        label = "関連タグ" if is_ja else "Related topics"
+        topics = " · ".join(html_lib.escape(t) for t in row["related_topics"])
+        related_html = f'<div class="sources"><b>{label}</b> {topics}</div>'
     faq_schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -235,7 +257,7 @@ def build_faq_detail(row, lang, has_translation):
 <link rel="icon" href="{asset_prefix}/images/logo/favicon/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{schema_json}</script>
 <style>:root{{--ink:#291712;--muted:#786d68;--line:#e4ddda;--purple:#7d2741;--orange:#ff511b;--off:#f4f1f0}}*{{box-sizing:border-box}}body{{margin:0;background:var(--off);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85}}header{{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}}header a{{color:var(--ink);font-weight:800;text-decoration:none}}main{{max-width:780px;margin:36px auto;padding:0 18px}}.crumb{{font-size:12px;color:var(--muted);margin-bottom:18px}}.crumb a{{color:var(--purple)}}article{{background:#fff;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 8px 30px rgba(41,23,18,.06)}}.category{{color:var(--orange);font-size:12px;font-weight:800}}h1{{font-size:clamp(22px,4vw,32px);line-height:1.45;margin:8px 0 24px}}.answer{{font-size:16px}}.trust{{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:12px;color:var(--muted)}}.trust b{{color:var(--ink)}}.sources{{margin-top:8px}}.sources a{{color:var(--purple)}}.notice{{margin-top:20px;padding:13px;background:var(--off);border-radius:10px;font-size:11px;color:var(--muted)}}.cta{{display:block;margin-top:24px;border-radius:999px;background:var(--orange);color:#fff;text-align:center;padding:12px 18px;font-weight:800;text-decoration:none}}footer{{max-width:780px;margin:24px auto 50px;padding:0 18px;color:var(--muted);font-size:11px}}</style></head><body>
-<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}<div class="sources"><b>{labels['sources']}：</b>{source_html}</div></section><div class="notice">{labels['disclaimer']}</div><a class="cta" href="{service_prefix}services.html?source=faq_detail&amp;faq={html_lib.escape(code, quote=True)}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
+<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}<div class="sources"><b>{labels['sources']}：</b>{source_html}</div>{related_html}</section><div class="notice">{labels['disclaimer']}</div><a class="cta" href="{service_prefix}services.html?source=faq_detail&amp;faq={html_lib.escape(code, quote=True)}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
 
 
 def write_seo_pages(rows, lang):
