@@ -278,7 +278,13 @@ def write_seo_pages(rows, lang):
         if not code:
             continue
         (out_dir / f"{code.lower()}.html").write_text(build_faq_detail(row, lang, code in translations), encoding="utf-8")
-    for old_code, target in aliases.items():
+    # Preserve links to retired Japanese entries without republishing their text.
+    redirects = dict(aliases)
+    if lang == "ja":
+        codes = {r["faq_code"] for r in rows}
+        if "FAQ-A011" in codes and "FAQ-A005" not in codes:
+            redirects["FAQ-A005"] = "FAQ-A011"
+    for old_code, target in redirects.items():
         href = html_lib.escape(f"{SITE_URL}/{faq_path(lang, target)}", quote=True)
         label = "新しい回答を開く" if lang == "ja" else "Open the updated answer"
         redirect = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">

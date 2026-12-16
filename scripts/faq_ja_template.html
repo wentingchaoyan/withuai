@@ -209,7 +209,10 @@ const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 function loadPocket() {
   try {
     const saved = JSON.parse(localStorage.getItem(POCKET_KEY) || "[]");
-    return Array.isArray(saved) ? saved.filter(code => DATA.some(x => x.faq_code === code)) : [];
+    if (!Array.isArray(saved)) return [];
+    const codes = new Set(DATA.map(x => x.faq_code));
+    const merged = saved.map(code => code === "FAQ-A005" && !codes.has(code) ? "FAQ-A011" : code);
+    return [...new Set(merged.filter(code => codes.has(code)))];
   } catch(e) { return []; }
 }
 function savePocket() {
