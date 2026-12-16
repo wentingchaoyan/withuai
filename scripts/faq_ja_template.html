@@ -290,7 +290,7 @@ function card(x) {
     try { return `<a href="${u}" target="_blank" rel="noopener" data-source-link data-faq-code="${encodeURIComponent(x.faq_code)}" data-persona="${x.persona}">${new URL(u).hostname.replace("www.","")}</a>`; }
     catch(e) { return ""; }
   }).join("");
-  const badge = peer ? '<span class="badge src">先輩保護者の声（監修前）</span>'
+  const badge = x.pending_review ? '<span class="badge src">専門職による再確認前</span>' : peer ? '<span class="badge src">先輩保護者の声（監修前）</span>'
     : (gold ? '<span class="badge gold">専門職監修</span>'
        : (srcs ? '<span class="badge src">参考: 専門機関の公開情報</span>' : ''));
   return `<div class="qa" data-code="${esc(x.faq_code)}"><div class="q" onclick="toggleAnswer(this)">

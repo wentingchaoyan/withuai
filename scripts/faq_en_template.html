@@ -147,7 +147,7 @@ function card(x) {
     try { return `<a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace("www.","")}</a>`; }
     catch(e) { return ""; }
   }).join("");
-  const badge = peer ? '<span class="badge src">Experienced parent’s story (not yet reviewed)</span>'
+  const badge = x.pending_review ? '<span class="badge src">Pending specialist review</span>' : peer ? '<span class="badge src">Experienced parent’s story (not yet reviewed)</span>'
     : (gold ? '<span class="badge gold">Specialist-reviewed</span>'
        : (srcs ? '<span class="badge src">Ref: public info from professional bodies</span>' : ''));
   return `<div class="qa"><div class="q" onclick="this.parentNode.classList.toggle('open')">

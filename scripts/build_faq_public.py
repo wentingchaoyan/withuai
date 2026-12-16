@@ -37,7 +37,7 @@ REUSE_EXISTING = os.environ.get("FAQ_REUSE_EXISTING", "0") == "1"
 # 先輩保護者（体験談）は既定で ja のみ含める
 INCLUDE_PEER = os.environ.get("FAQ_INCLUDE_PEER", "1" if LANG == "ja" else "0") == "1"
 
-SELECT = ("faq_code,persona,question,answer,is_supervised,origin,source_urls,media_path,category_l1,category_l2,category_l3,"
+SELECT = ("faq_code,canonical_faq_code,translation_status,persona,question,answer,is_supervised,origin,source_urls,media_path,category_l1,category_l2,category_l3,"
           f"faq_category(name_l1_{LANG},name_l2_{LANG},name_l3_{LANG},order_id)")
 # INCLUDE_PEER のときは blog由来も一旦取得し、Python側で先輩保護者だけ残す
 origin_clause = "" if INCLUDE_PEER else "&origin=neq.blog"
@@ -69,7 +69,29 @@ if INCLUDE_PEER:
 else:
     rows = [r for r in rows if r.get("origin") != "blog"]
 
+# Keep URLs for short stage tips while exposing only canonical questions.
+# Use explicit mappings because code suffixes can differ (CE109 -> C111).
+aliases = {}
+if not REUSE_EXISTING:
+    by_code = {r["faq_code"]: r for r in rows}
+    if len(by_code) != len(rows):
+        sys.exit("Unexpected duplicate FAQ code")
+    for r in rows:
+        target = r.get("canonical_faq_code")
+        if not target:
+            continue
+        canonical = by_code.get(target)
+        if (not canonical or canonical.get("canonical_faq_code")
+                or canonical["persona"] != r["persona"] or canonical["question"] != r["question"]
+                or not re.fullmatch(r"FAQ-[A-Za-z0-9-]+", target)):
+            sys.exit(f"Invalid canonical FAQ for {r['faq_code']}")
+        aliases[r["faq_code"]] = target
+    rows = [r for r in rows if not r.get("canonical_faq_code")]
+
 for r in rows:
+    r.pop("canonical_faq_code", None)
+    if r.pop("translation_status", None) == "reviewed_pending_resupervision" and not r.get("is_supervised"):
+        r["pending_review"] = True
     if r.get("media_path"):
         r["media_url"] = f"{SB}/storage/v1/object/public/public-assets/faq_media/{r['media_path']}"
     r.pop("media_path", None)
@@ -167,6 +189,8 @@ def build_faq_detail(row, lang, has_translation):
     category = row.get("category_l3") or row.get("category_l2") or row.get("category_l1") or ("発達・子育て" if is_ja else "Development & parenting")
     supervised = bool(row.get("is_supervised"))
     status = ("専門職監修" if supervised else "専門機関の公開情報を参照") if is_ja else ("Specialist reviewed" if supervised else "Based on public professional guidance")
+    if row.get("pending_review"):
+        status = "専門職による再確認前" if is_ja else "Pending specialist review"
     sources = []
     for source in (row.get("source_urls") or [])[:5]:
         try:
@@ -175,6 +199,8 @@ def build_faq_detail(row, lang, has_translation):
             label = source
         sources.append(f'<a href="{html_lib.escape(source, quote=True)}" rel="noopener noreferrer" target="_blank">{html_lib.escape(label)}</a>')
     source_html = " · ".join(sources) if sources else ("ページ内に記載された監修情報に基づきます" if is_ja else "See the review information on this page")
+    if row.get("pending_review") and not sources:
+        source_html = "個別の出典リンクはありません" if is_ja else "No individual source links listed"
     faq_schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -222,6 +248,14 @@ def write_seo_pages(rows, lang):
         if not code:
             continue
         (out_dir / f"{code.lower()}.html").write_text(build_faq_detail(row, lang, code in translations), encoding="utf-8")
+    for old_code, target in aliases.items():
+        href = html_lib.escape(f"{SITE_URL}/{faq_path(lang, target)}", quote=True)
+        label = "新しい回答を開く" if lang == "ja" else "Open the updated answer"
+        redirect = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="{href}">
+<meta http-equiv="refresh" content="0;url={href}"><title>{label} | HugMap</title>
+</head><body><a href="{href}">{label}</a></body></html>'''
+        (out_dir / f"{old_code.lower()}.html").write_text(redirect, encoding="utf-8")
     print(f"wrote {len(rows)} static {lang} FAQ detail pages to {out_dir.relative_to(root)}")
 
 
@@ -230,7 +264,8 @@ def write_discovery_files():
     urls = [f"{SITE_URL}/", f"{SITE_URL}/services.html", f"{SITE_URL}/hugmap_faq_public_v1.html", f"{SITE_URL}/hugmap_faq_public_v1_en.html"]
     for directory in (root / "faq", root / "en/faq"):
         if directory.exists():
-            urls.extend(f"{SITE_URL}/{p.relative_to(root).as_posix()}" for p in sorted(directory.glob("*.html")))
+            urls.extend(f"{SITE_URL}/{p.relative_to(root).as_posix()}" for p in sorted(directory.glob("*.html"))
+                        if 'content="noindex,follow"' not in p.read_text(encoding="utf-8"))
     today = datetime.date.today().isoformat()
     entries = "".join(f"<url><loc>{html_lib.escape(url)}</loc><lastmod>{today}</lastmod></url>" for url in dict.fromkeys(urls))
     (root / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n', encoding="utf-8")
