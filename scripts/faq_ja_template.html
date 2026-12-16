@@ -48,7 +48,7 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto
 .all-faq-head h2{font-size:20px}.all-faq-head p{font-size:12px;color:var(--grey);margin-top:2px}
 h2.sec{font-size:16px;margin:26px 0 12px}
 .tnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
-.tile{background:var(--card);border:0;border-radius:16px;padding:14px 8px 12px;text-align:center;cursor:pointer}
+.tile{font:inherit;color:inherit;background:var(--card);border:0;border-radius:16px;padding:14px 8px 12px;text-align:center;cursor:pointer}
 .tile:hover{background:#faf8f7}
 .tile.on{background:#f3e8ec;box-shadow:inset 0 0 0 2px rgba(125,39,65,.18)}
 .tile img{height:56px}
@@ -56,6 +56,16 @@ h2.sec{font-size:16px;margin:26px 0 12px}
 .tile .td{font-size:9.5px;color:var(--grey)}
 .count{font-size:13px;color:var(--grey);margin:14px 2px 6px}
 .count b{color:var(--orange)}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.topics[hidden]{display:none}
+.topics button{font:inherit;font-size:13px;font-weight:700;line-height:1.4;color:var(--purple);padding:9px 14px;border-radius:24px;background:#fff;border:1px solid #dbc8cd;cursor:pointer}
+.topics span{font-size:12px;margin-left:7px;font-weight:500}
+.topics button:hover{border-color:var(--purple)}
+.topics button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:white}
+.topics button:focus-visible,.tile:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.gh small{color:var(--purple);margin-left:8px;font-size:12px;font-weight:600;white-space:nowrap}
+.tile[data-p="social_worker"]{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:9px;flex-wrap:wrap}
+.tile[data-p="social_worker"] .tn{margin-top:0}
 .gsec{margin-top:18px}
 .gh{font-size:14.5px;font-weight:800;border-bottom:2px solid var(--orange);padding-bottom:6px;margin-bottom:10px}
 .qa{background:var(--card);border-radius:14px;margin-bottom:8px;overflow:hidden}
@@ -63,7 +73,7 @@ h2.sec{font-size:16px;margin:26px 0 12px}
 .qa .q .car{margin-left:auto;color:var(--grey);flex-shrink:0;transition:transform .15s}
 .qa.open .q .car{transform:rotate(90deg)}
 .qa .av{width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.qa .av img{width:28px;height:28px;object-fit:contain}
+.qa .av img{width:34px;height:34px;object-fit:contain}
 .qa .a{display:none;padding:2px 18px 14px 60px;font-size:13px;color:#443a34}
 .qa .a .qimg{width:100%;max-width:560px;display:block;border-radius:12px;margin:4px 0 10px}
 .qa.open .a{display:block}
@@ -119,7 +129,7 @@ window.HUGMAP_ANALYTICS_CONFIG = {
   <div class="kicker">8人の案内役と探す</div>
   <h1>子どもの「気になる」を探す</h1>
   <div class="sub">発達や子育ての疑問に、信頼できる情報で答えます</div>
-  <div class="lineup"><img src="assets/images/persona/kotori.png?v=20260716" style="height:86px" alt="ことりせんせい"><img src="assets/images/persona/risu.png?v=20260716" style="height:92px" alt="りすせんせい"><img src="assets/images/persona/usagi.png?v=20260716" style="height:86px" alt="うさぎせんせい"><img src="assets/images/persona/fukurou.png?v=20260716" style="height:84px" alt="ふくろうせんせい"><img src="assets/images/persona/kuma.png?v=20260716" style="height:78px" alt="くませんせい"><img src="assets/images/persona/zou.png?v=20260716" style="height:84px" alt="ぞうせんせい"><img src="assets/images/persona/kaba.png?v=20260716" style="height:92px" alt="かばせんせい"><img src="assets/images/persona/senpai.png?v=20260716" style="height:88px" alt="先輩パパ・ママ"></div>
+  <div class="lineup"><img src="assets/images/persona/kotori.png?v=178f24462d" style="height:92.08px;transform:translateY(2.43px)" alt="ことりせんせい"><img src="assets/images/persona/risu.png?v=8e41c26827" style="height:85.94px;transform:translateY(0.87px)" alt="りすせんせい"><img src="assets/images/persona/usagi.png?v=7ba3317a8a" style="height:88.65px;transform:translateY(3.61px)" alt="うさぎせんせい"><img src="assets/images/persona/fukurou.png?v=20260716" style="height:84px" alt="ふくろうせんせい"><img src="assets/images/persona/kuma.png?v=20260716" style="height:78px" alt="くませんせい"><img src="assets/images/persona/zou.png?v=20260716" style="height:84px" alt="ぞうせんせい"><img src="assets/images/persona/kaba.png?v=20260716" style="height:92px" alt="かばせんせい"><img src="assets/images/persona/senpai.png?v=20260716" style="height:88px" alt="先輩パパ・ママ"></div>
 </div>
 <div class="wrap">
   <section class="finder" aria-labelledby="finder-title">
@@ -136,7 +146,8 @@ window.HUGMAP_ANALYTICS_CONFIG = {
   <div class="searchwrap"><input id="q" placeholder="キーワードで探す" aria-label="FAQをキーワードで探す" autocomplete="off"></div>
   <h2 class="sec">分野から選ぶ</h2>
   <div class="tnav" id="tnav"></div>
-  <div class="count" id="count"></div>
+  <div class="topics" id="topics" role="group" aria-label="テーマで絞り込む" hidden></div>
+  <div class="count" id="count" aria-live="polite"></div>
   <div id="list"></div>
   <div class="dlband">
     <div>
@@ -166,8 +177,10 @@ window.HUGMAP_ANALYTICS_CONFIG = {
 <script>
 /*DATA_PLACEHOLDER*/
 const META = {"st": ["ことりせんせい", "ことば・コミュニケーション", "言語聴覚士（ST）の分野", "kotori"], "ot": ["りすせんせい", "手・感覚・生活動作", "作業療法士（OT）の分野", "risu"], "pt": ["うさぎせんせい", "からだ・運動", "理学療法士（PT）の分野", "usagi"], "psychologist": ["ふくろうせんせい", "こころ・社会性・認知", "心理の分野", "fukurou"], "pediatrician": ["くませんせい", "発達の基礎・健康", "小児科の分野", "kuma"], "sped": ["ぞうせんせい", "学習・学校生活", "特別支援教育の分野", "zou"], "feeding_oral": ["かばせんせい", "食べる・お口", "摂食・口腔（ST/OT/小児歯科）の分野", "kaba"], "peer_parent": ["先輩パパ・ママ", "体験談", "実際の親の声", "senpai"], "social_worker": ["相談支援のせんせい", "制度・進路", "相談支援の分野", "kuma"]};
-const ORDER = ["st", "ot", "pt", "psychologist", "pediatrician", "sped", "feeding_oral", "peer_parent"];
-const AV = p => `assets/images/persona/${(META[p]||META.pediatrician)[3]}.png?v=20260716`;
+const ORDER = ["st", "ot", "pt", "psychologist", "pediatrician", "sped", "feeding_oral", "peer_parent", "social_worker"];
+const PERSONA_ASSET_VERSION = {"risu": "8e41c26827", "usagi": "7ba3317a8a", "kotori": "178f24462d"};
+const AV = p => { const name = (META[p]||META.pediatrician)[3]; return `assets/images/persona/${name}.png?v=${PERSONA_ASSET_VERSION[name] || "20260716"}`; };
+const AV_BUST = p => { const name = (META[p]||META.pediatrician)[3]; return `assets/images/persona/${name}-upper-body.png?v=20261002`; };
 let activePersona = null, qtext = "", shown = 40, searchTimer;
 const scrollDepthSent = new Set();
 const CONCERNS = {
@@ -232,7 +245,18 @@ function renderPocket() {
 }
 function openPocketFaq(code) {
   closePocket();
-  const target = document.querySelector(`#list .qa[data-code="${CSS.escape(code)}"]`);
+  const selector = `#list .qa[data-code="${CSS.escape(code)}"]`;
+  if (!document.querySelector(selector)) {
+    const row = DATA.find(x => x.faq_code === code);
+    if (!row) return;
+    activePersona = row.persona;
+    activeTopic = topicOf(row);
+    qtext = document.getElementById("q").value = "";
+    shown = Math.max(40, filteredRows().findIndex(x => x.faq_code === code) + 1);
+    renderNav();
+    render();
+  }
+  const target = document.querySelector(selector);
   if (!target) return;
   target.classList.add("open"); target.scrollIntoView({behavior:"smooth",block:"center"});
   window.HugMapAnalytics?.track("faq_pocket_open", {faq_code:code});
@@ -243,12 +267,16 @@ function renderNav() {
   const counts = {};
   DATA.forEach(x => counts[x.persona] = (counts[x.persona]||0)+1);
   document.getElementById("tnav").innerHTML = ORDER.filter(p => counts[p]).map(p => `
-    <div class="tile" data-p="${p}"><img src="${AV(p)}" alt="${META[p][0]}">
-      <div class="tn">${META[p][0]}</div><div class="td">${META[p][1]}・${counts[p]}問</div></div>`).join("");
+    <button type="button" class="tile${activePersona === p ? " on" : ""}" data-p="${p}" aria-pressed="${activePersona === p}">${p === "social_worker" ? "" : `<img src="${AV(p)}" alt="">`}
+      <span class="tn" style="display:block">${META[p][0]}</span><span class="td" style="display:block">${META[p][1]}・${counts[p]}問</span></button>`).join("");
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
     activePersona = activePersona === t.dataset.p ? null : t.dataset.p;
     shown = 40;
-    document.querySelectorAll(".tile").forEach(x => x.classList.toggle("on", x.dataset.p === activePersona));
+    activeTopic = null;
+    document.querySelectorAll(".tile").forEach(x => {
+      x.classList.toggle("on", x.dataset.p === activePersona);
+      x.setAttribute("aria-pressed", String(x.dataset.p === activePersona));
+    });
     render();
     window.HugMapAnalytics?.track("persona_select", {persona:activePersona||"all",result_count:filteredRows().length});
   });
@@ -266,7 +294,7 @@ function card(x) {
     : (gold ? '<span class="badge gold">専門職監修</span>'
        : (srcs ? '<span class="badge src">参考: 専門機関の公開情報</span>' : ''));
   return `<div class="qa" data-code="${esc(x.faq_code)}"><div class="q" onclick="toggleAnswer(this)">
-      <span class="av"><img src="${AV(x.persona)}" alt=""></span><span>${esc(x.question)}</span><span class="car">▶</span></div>
+      <span class="av"><img src="${AV_BUST(x.persona)}" alt="" width="34" height="34" loading="lazy" decoding="async"></span><span>${esc(x.question)}</span><span class="car">▶</span></div>
     <div class="a">${x.media_url ? `<img class="qimg" src="${x.media_url}" alt="${esc(x.question)}の図解" loading="lazy">` : ""}${md(x.answer)}
       <div class="meta">
         <span class="who">${m[0]}（${m[2]}）</span>
@@ -289,42 +317,7 @@ function toggleAnswer(questionEl) {
   const x = DATA.find(row => row.faq_code === item.dataset.code);
   if (x) window.HugMapAnalytics?.track("faq_open", faqParams(x));
 }
-function render() {
-  let rows = DATA;
-  if (activePersona) rows = rows.filter(x => x.persona === activePersona);
-  if (qtext) {
-    const q = qtext.toLowerCase();
-    rows = rows.filter(x => (x.question + x.answer + (x.category_l2||"") + (x.category_l3||"")).toLowerCase().includes(q));
-  }
-  document.getElementById("count").innerHTML = `<b>${rows.length}</b> 件のQ&A` + (activePersona ? `（${META[activePersona][0]}）` : "");
-  const groups = {};
-  rows.slice(0, shown).forEach(x => {
-    // DBの細分類（L3）は検索・推薦用に保持し、一覧は読みやすいL2単位でまとめる。
-    const label = x.category_l2 || x.category_l1 || "その他";
-    const key = `${x.category_l1 || ""}\u0000${label}`;
-    (groups[key] = groups[key] || {label, items:[]}).items.push(x);
-  });
-  let h = Object.values(groups).map(g =>
-    `<div class="gsec"><div class="gh">${esc(g.label)}</div>${g.items.map(card).join("")}</div>`).join("");
-  if (rows.length > shown) h += `<button class="morebtn" onclick="loadMore()">もっと見る（残り ${rows.length - shown} 件）</button>`;
-  document.getElementById("list").innerHTML = h || '<div class="count">該当するQ&Aがありません</div>';
-  syncPocketButtons();
-}
-function loadMore() {
-  const total = filteredRows().length;
-  shown += 40;
-  window.HugMapAnalytics?.track("load_more", {visible_count:Math.min(shown,total),total_count:total});
-  render();
-}
-function filteredRows() {
-  let rows = DATA;
-  if (activePersona) rows = rows.filter(x => x.persona === activePersona);
-  if (qtext) {
-    const q = qtext.toLowerCase();
-    rows = rows.filter(x => (x.question + x.answer + (x.category_l2||"") + (x.category_l3||"")).toLowerCase().includes(q));
-  }
-  return rows;
-}
+/*FAQ_TOPICS*/
 function recommend() {
   const age = document.getElementById("finder-age").value;
   const concern = document.getElementById("finder-concern").value;
@@ -362,7 +355,7 @@ function recommend() {
   document.getElementById("recommendations").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("q").addEventListener("input", e => {
-  qtext = e.target.value.trim(); shown = 40; render();
+  qtext = e.target.value.trim(); activeTopic = null; shown = 40; render();
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     if (!qtext) return;

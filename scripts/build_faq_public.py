@@ -37,8 +37,8 @@ REUSE_EXISTING = os.environ.get("FAQ_REUSE_EXISTING", "0") == "1"
 # 先輩保護者（体験談）は既定で ja のみ含める
 INCLUDE_PEER = os.environ.get("FAQ_INCLUDE_PEER", "1" if LANG == "ja" else "0") == "1"
 
-SELECT = ("faq_code,persona,question,answer,is_supervised,origin,source_urls,media_path,"
-          f"faq_category(name_l1_{LANG},name_l2_{LANG},name_l3_{LANG})")
+SELECT = ("faq_code,persona,question,answer,is_supervised,origin,source_urls,media_path,category_l1,category_l2,category_l3,"
+          f"faq_category(name_l1_{LANG},name_l2_{LANG},name_l3_{LANG},order_id)")
 # INCLUDE_PEER のときは blog由来も一旦取得し、Python側で先輩保護者だけ残す
 origin_clause = "" if INCLUDE_PEER else "&origin=neq.blog"
 URL = (f"{SB}/rest/v1/faq?select={SELECT}"
@@ -75,12 +75,40 @@ for r in rows:
     r.pop("media_path", None)
     fc = r.pop("faq_category", None)
     if fc is not None:
+        r["category_order"] = fc.get("order_id")
         r["category_l1"] = fc.get(f"name_l1_{LANG}")
         r["category_l2"] = fc.get(f"name_l2_{LANG}")
         r["category_l3"] = fc.get(f"name_l3_{LANG}")
 
-rows.sort(key=lambda r: (r.get("category_l1") or "", r.get("category_l2") or "",
-                         r.get("category_l3") or "", r.get("faq_code") or ""))
+# The development public role can read localized FAQ fields but not the
+# category master. Retain those columns when the relationship is hidden.
+if not rows or any(not r.get("category_l2") or not r.get("category_l3") for r in rows):
+    sys.exit("FAQ category missing. Check the master and localized FAQ fields before publishing.")
+if not REUSE_EXISTING and any(r.get("category_order") is None for r in rows):
+    if SB.rstrip("/") == "https://wvrtjtfotvkzxckcxwqz.supabase.co":
+        sys.exit("Production category order unavailable. Refusing to publish incomplete sections.")
+    print("Using localized FAQ categories where the master is unavailable.")
+
+# Interleave complete sections across specialists on the unfiltered first page.
+# Within each specialist, follow the bilingual category master across L1 sources.
+def order_sections(rows):
+    by_persona = {}
+    first_questions = ("FAQ-I010", "FAQ-I011", "FAQ-I033", "FAQ-I027", "FAQ-I007", "FAQ-I003", "FAQ-I008")
+    for row in rows:
+        key = (row.get("category_l2"), row.get("category_l3"))
+        by_persona.setdefault(row["persona"], {}).setdefault(key, []).append(row)
+    def position(group):
+        return min(r.get("category_order") or 999999 for r in group)
+    queues = [sorted(groups.values(), key=position) for groups in by_persona.values()]
+    queues.sort(key=lambda queue: position(queue[0]))
+    result = []
+    for i in range(max(map(len, queues), default=0)):
+        for queue in queues:
+            if i < len(queue):
+                result.extend(sorted(queue[i], key=lambda r: (r["faq_code"] not in first_questions, r["faq_code"])))
+    return result
+
+rows = order_sections(rows)
 
 DATA_JS = "const DATA = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";"
 
@@ -88,7 +116,8 @@ with open(TEMPLATE, encoding="utf-8") as f:
     tpl = f.read()
 if "/*DATA_PLACEHOLDER*/" not in tpl:
     sys.exit(f"template placeholder /*DATA_PLACEHOLDER*/ not found in {TEMPLATE}")
-html = tpl.replace("/*DATA_PLACEHOLDER*/", DATA_JS)
+topics_js = Path(__file__).with_name("faq_topics.js").read_text(encoding="utf-8")
+html = tpl.replace("/*FAQ_TOPICS*/", topics_js).replace("/*DATA_PLACEHOLDER*/", DATA_JS.replace("<", r"\u003c"))
 
 out = os.path.join(os.path.dirname(__file__), "..", OUTFILE)
 with open(out, "w", encoding="utf-8") as f:
