@@ -92,6 +92,10 @@ for r in rows:
     r.pop("canonical_faq_code", None)
     if r.pop("translation_status", None) == "reviewed_pending_resupervision" and not r.get("is_supervised"):
         r["pending_review"] = True
+    if r.get("persona") == "peer_parent":
+        # Keep provenance in Supabase only, including for non-blog experiences.
+        r.pop("source_urls", None)
+        r.pop("pending_review", None)
     if r.get("media_path"):
         r["media_url"] = f"{SB}/storage/v1/object/public/public-assets/faq_media/{r['media_path']}"
     r.pop("media_path", None)
@@ -204,9 +208,12 @@ def build_faq_detail(row, lang, has_translation):
     other_lang = "en" if is_ja else "ja"
     alternate = f"{SITE_URL}/{faq_path(other_lang, code)}" if has_translation else ""
     category = row.get("category_l3") or row.get("category_l2") or row.get("category_l1") or ("発達・子育て" if is_ja else "Development & parenting")
+    peer = row.get("persona") == "peer_parent"
     supervised = bool(row.get("is_supervised"))
     status = ("専門職監修" if supervised else "専門機関の公開情報を参照") if is_ja else ("Specialist reviewed" if supervised else "Based on public professional guidance")
-    if row.get("pending_review"):
+    if peer:
+        status = "先輩保護者の声" if is_ja else "Parent experience"
+    elif row.get("pending_review"):
         status = "専門職による再確認前" if is_ja else "Pending specialist review"
     sources = []
     for source in (row.get("source_urls") or [])[:5]:
@@ -244,6 +251,7 @@ def build_faq_detail(row, lang, has_translation):
         "disclaimer": "このFAQは一般的な情報の提供であり、診断・治療に代わるものではありません。個別の心配は主治医・専門職・地域の相談窓口へご相談ください。" if is_ja else "This FAQ provides general information and does not replace diagnosis or treatment. For individual concerns, consult an appropriate professional.",
         "cta": "この子の場合を、HugMapで相談する" if is_ja else "Discuss your child's situation in HugMap"
     }
+    source_section = "" if peer else f"""<div class="sources"><b>{labels['sources']}：</b>{source_html}</div>"""
     schema_json = json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/")
     service_prefix = "../" if is_ja else "../../"
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
@@ -257,7 +265,7 @@ def build_faq_detail(row, lang, has_translation):
 <link rel="icon" href="{asset_prefix}/images/logo/favicon/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{schema_json}</script>
 <style>:root{{--ink:#291712;--muted:#786d68;--line:#e4ddda;--purple:#7d2741;--orange:#ff511b;--off:#f4f1f0}}*{{box-sizing:border-box}}body{{margin:0;background:var(--off);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85}}header{{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}}header a{{color:var(--ink);font-weight:800;text-decoration:none}}main{{max-width:780px;margin:36px auto;padding:0 18px}}.crumb{{font-size:12px;color:var(--muted);margin-bottom:18px}}.crumb a{{color:var(--purple)}}article{{background:#fff;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 8px 30px rgba(41,23,18,.06)}}.category{{color:var(--orange);font-size:12px;font-weight:800}}h1{{font-size:clamp(22px,4vw,32px);line-height:1.45;margin:8px 0 24px}}.answer{{font-size:16px}}.trust{{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:12px;color:var(--muted)}}.trust b{{color:var(--ink)}}.sources{{margin-top:8px}}.sources a{{color:var(--purple)}}.notice{{margin-top:20px;padding:13px;background:var(--off);border-radius:10px;font-size:11px;color:var(--muted)}}.cta{{display:block;margin-top:24px;border-radius:999px;background:var(--orange);color:#fff;text-align:center;padding:12px 18px;font-weight:800;text-decoration:none}}footer{{max-width:780px;margin:24px auto 50px;padding:0 18px;color:var(--muted);font-size:11px}}</style></head><body>
-<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}<div class="sources"><b>{labels['sources']}：</b>{source_html}</div>{related_html}</section><div class="notice">{labels['disclaimer']}</div><a class="cta" href="{service_prefix}services.html?source=faq_detail&amp;faq={html_lib.escape(code, quote=True)}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
+<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}{source_section}{related_html}</section><div class="notice">{labels['disclaimer']}</div><a class="cta" href="{service_prefix}services.html?source=faq_detail&amp;faq={html_lib.escape(code, quote=True)}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
 
 
 def write_seo_pages(rows, lang):

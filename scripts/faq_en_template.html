@@ -112,7 +112,7 @@ h2.sec{font-size:16px;margin:26px 0 12px}
 </div>
 <div class="foot">
   ※ This FAQ provides general information and is not a substitute for diagnosis or treatment. For concerns specific to your child, please consult your pediatrician, a specialist, or a local support service.<br>
-  ※ The "Specialist-reviewed" badge appears only on Q&amp;A that were answered or reviewed by a professional. Other answers are based on public information from international professional bodies such as the AAP (American Academy of Pediatrics), WHO, and ASHA, with sources cited.<br>
+  ※ The "Specialist-reviewed" badge appears only on Q&amp;A that were answered or reviewed by a professional. “Parent experience” shares perspectives from fellow parents.<br>
   © WITH U INC ｜ <a href="privacy-en.html">Privacy Policy</a> ｜ <a href="terms-en.html">Terms of Service</a>
 </div>
 <script>
@@ -149,7 +149,7 @@ function card(x) {
     try { return `<a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace("www.","")}</a>`; }
     catch(e) { return ""; }
   }).join("");
-  const badge = x.pending_review ? '<span class="badge src">Pending specialist review</span>' : peer ? '<span class="badge src">Experienced parent’s story (not yet reviewed)</span>'
+  const badge = peer ? '<span class="badge src">Parent experience</span>' : x.pending_review ? '<span class="badge src">Pending specialist review</span>'
     : (gold ? '<span class="badge gold">Specialist-reviewed</span>'
        : (srcs ? '<span class="badge src">Ref: public info from professional bodies</span>' : ''));
   return `<div class="qa"><div class="q" onclick="this.parentNode.classList.toggle('open')">
@@ -159,7 +159,7 @@ function card(x) {
       <div class="meta">
         <span class="who">${m[0]} (${m[2]})</span>
         ${badge}
-        <span class="srcs">${srcs}</span>
+        ${peer ? "" : `<span class="srcs">${srcs}</span>`}
         <a class="permalink" href="en/faq/${x.faq_code.toLowerCase()}.html">Permalink</a>
       </div>
       <div class="cta"><img src="${AV(x.persona)}" alt=""><span>Want to go deeper? Continue in the app. <b>${m[0]}</b> answers 24/7. <a href="services.html">Explore HugMap →</a></span></div>
