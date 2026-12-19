@@ -3,13 +3,19 @@
 /* Shared navigation for the home, pilot and company pages. */
 #brand-header,#brand-footer{background:#fff;color:#291712;font:14px/1.7 "Source Sans 3",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:normal;box-sizing:border-box}
 #brand-header * ,#brand-footer *{box-sizing:border-box}
+html:has(body.site-chrome-layout){scrollbar-gutter:stable}
 body.site-chrome-layout{padding-top:77px}
 #brand-header{
-  position:fixed;inset:0 0 auto;z-index:1000;
-  color:#2d3142;background:rgba(255,254,251,.85);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  position:fixed;inset:0 0 auto;z-index:10000;
+  color:#2d3142;background:#fffefb;
+  /* Keep label widths stable while page fonts load. */
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   border-bottom:1px solid rgba(45,49,66,.05);transition:box-shadow .4s cubic-bezier(.16,1,.3,1)
 }
+#home-page .skip-link:focus,body.site-chrome-layout > .skip:focus{z-index:10001}
+#brand-header with-u-header{display:block}
+#brand-header with-u-header:defined + .header-fallback{display:none}
+#brand-header .header-fallback{justify-content:space-between}
 #brand-header.scrolled{box-shadow:0 2px 8px rgba(45,49,66,.06)}
 #brand-header .brand-bar{
   display:flex;align-items:center;gap:24px;max-width:1200px;min-height:76px;
@@ -32,7 +38,7 @@ body.site-chrome-layout{padding-top:77px}
   transition:width .4s cubic-bezier(.16,1,.3,1)
 }
 #brand-header nav a:hover,#brand-header nav a[aria-current="page"]{color:#ff511b;text-decoration:none}
-#brand-header nav a:hover::after,#brand-header nav a[aria-current="page"]::after{width:100%}
+#brand-header nav a[aria-current="page"]::after{width:100%}
 #brand-header nav .brand-language{padding:6px;font-size:13.6px;font-weight:600}
 #brand-header nav .brand-language::after{display:none}
 #brand-header .header-download{
