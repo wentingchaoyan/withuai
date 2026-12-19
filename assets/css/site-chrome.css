@@ -4,7 +4,11 @@
 #brand-header,#brand-footer{background:#fff;color:#291712;font:14px/1.7 "Source Sans 3",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:normal;box-sizing:border-box}
 #brand-header * ,#brand-footer *{box-sizing:border-box}
 html:has(body.site-chrome-layout){scrollbar-gutter:stable}
-body.site-chrome-layout{padding-top:77px}
+body.site-chrome-layout{
+  --header-height:77px;
+  --page-inset:64px;
+  padding-top:var(--header-height)
+}
 #brand-header{
   position:fixed;inset:0 0 auto;z-index:10000;
   color:#2d3142;background:#fffefb;
@@ -58,8 +62,12 @@ body.site-chrome-layout{padding-top:77px}
 #brand-footer nav{gap:16px}
 #brand-footer .brand-legal{display:flex;gap:20px;flex-wrap:wrap;width:100%}
 #brand-footer .brand-legal a{font-size:12px;color:#71645f}
-/* Company-page headings no longer need space for a fixed header. */
-.brand-content-page .page-hero,.brand-content-page .story-hero{padding:64px 24px 48px;background:#fffdf9;min-height:0}
+/* Both tab destinations start at the same distance below the fixed bar. */
+#home-page #wv-discover{scroll-margin-top:var(--header-height);padding-top:var(--page-inset)}
+.brand-content-page :is(.page-hero h1,.page-hero p,.story-hero h1,.story-content p,.story-content .photo-section){
+  animation:none;opacity:1
+}
+.brand-content-page .page-hero,.brand-content-page .story-hero{padding:var(--page-inset) 24px 48px;background:#fffdf9;min-height:0}
 .brand-content-page .page-hero::before,.brand-content-page .page-hero::after,.brand-content-page .story-hero::before{display:none}
 .brand-content-page .page-hero h1,.brand-content-page .story-hero h1{font-family:inherit;font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.5;letter-spacing:0}
 
@@ -74,7 +82,8 @@ body.site-chrome-layout{padding-top:77px}
  #brand-header .header-download{font-size:13px;padding:8px 15px}
  #brand-header .brand-menu{display:block}
  #brand-footer .brand-footer-inner{align-items:flex-start;flex-direction:column}
- .brand-content-page .page-hero,.brand-content-page .story-hero{padding:40px 24px 32px}
+ body.site-chrome-layout{--page-inset:40px}
+ .brand-content-page .page-hero,.brand-content-page .story-hero{padding-bottom:32px}
  #brand-header .brand-menu summary{font-size:0;width:44px;height:44px;padding:10px;background:transparent;border:0;border-radius:8px;position:relative}
  #brand-header .brand-menu summary::before{content:'';width:24px;height:2px;position:absolute;left:10px;top:21px;background:#2d3142;border-radius:2px;box-shadow:0 -7px #2d3142,0 7px #2d3142;transition:transform .2s}
  #brand-header .brand-menu summary::after{content:none}

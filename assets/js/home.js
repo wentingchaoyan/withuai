@@ -4,7 +4,6 @@ function revealAnchor() {
   const target = document.getElementById(id);
   if (target instanceof HTMLDetailsElement) target.open = true;
 }
-revealAnchor();
 window.addEventListener('hashchange', revealAnchor);
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
@@ -21,16 +20,20 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Keep both screenshots available without JavaScript, then enhance with a switcher.
-for (const gallery of document.querySelectorAll('.home-screen-gallery')) {
-  const controls = gallery.querySelector('.home-screen-switch');
-  const buttons = [...controls.querySelectorAll('button')];
-  const screens = [...gallery.querySelectorAll('.home-app-screen')];
-  function selectScreen(index) {
-    screens.forEach((screen, i) => { screen.hidden = i !== index; });
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+// Prepare the gallery before the browser first positions the Features fragment.
+document.addEventListener('DOMContentLoaded', () => {
+  revealAnchor();
+  // Keep both screenshots available without JavaScript, then enhance with a switcher.
+  for (const gallery of document.querySelectorAll('.home-screen-gallery')) {
+    const controls = gallery.querySelector('.home-screen-switch');
+    const buttons = [...controls.querySelectorAll('button')];
+    const screens = [...gallery.querySelectorAll('.home-app-screen')];
+    function selectScreen(index) {
+      screens.forEach((screen, i) => { screen.hidden = i !== index; });
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => selectScreen(i)));
+    selectScreen(0);
+    controls.hidden = false;
   }
-  buttons.forEach((button, i) => button.addEventListener('click', () => selectScreen(i)));
-  selectScreen(0);
-  controls.hidden = false;
-}
+});
