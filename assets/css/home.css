@@ -242,8 +242,6 @@
 #home-page .install-qr{display:block;margin:18px auto}
 #home-page .ios-install .store-action{margin-top:8px}
 #home-page .android-install{text-align:left}
-#home-page .android-install .region-notice{padding:12px 15px;border-radius:12px;font-size:13px;background:#fff6ec;color:#60402c;margin-top:14px}
-#home-page .region-notice a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:761px){#home-page .access-grid article{scroll-margin-top:188px}}
 #home-page .android-intro{display:flex;align-items:center;justify-content:space-between;gap:18px}
 #home-page .android-intro .install-qr{margin:0;flex:none}
