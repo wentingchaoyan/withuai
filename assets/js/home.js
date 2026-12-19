@@ -34,21 +34,3 @@ for (const gallery of document.querySelectorAll('.home-screen-gallery')) {
   selectScreen(0);
   controls.hidden = false;
 }
-
-// Prioritize the current device without hiding the other platform.
-const downloadShortcut = document.querySelector('.header-download');
-const isAndroid = /Android/i.test(navigator.userAgent);
-const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (downloadShortcut && (isAndroid || isAppleMobile)) {
-  const action = document.querySelector(isAndroid ? '.android-action' : '.ios-action');
-  downloadShortcut.href = action.getAttribute('href');
-  if (isAndroid) {
-    downloadShortcut.textContent = downloadShortcut.dataset.androidLabel;
-    for (const group of document.querySelectorAll('.store-actions')) {
-      group.prepend(group.querySelector('.android-action'));
-    }
-  } else {
-    downloadShortcut.setAttribute('aria-label', downloadShortcut.textContent + ' · App Store');
-  }
-}
