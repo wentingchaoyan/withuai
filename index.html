@@ -2,168 +2,481 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script src="assets/js/site-chrome.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="./assets/js/home.js?v=guide-2"></script>
+<meta name="apple-itunes-app" content="app-id=6743437199">
 <meta name="color-scheme" content="light">
-<title>HugMap | 知る・遊ぶ・残す — With U</title>
-<meta name="description" content="発達のヒント、毎日の遊び、日々やリハビリの記録。HugMapはお子さまのペースに寄り添い、家族や支援者との共有を支えます。">
+<title>HugMap｜子育ては、わが子のペースで。</title>
+<meta name="description" content="HugMapのAIバディに遊びや関わり方を相談。お子さまの成長を記録し、家族や支援者と共有できます。iPhone・iPadはApp Storeから。Android版はクローズドテスト中です。">
 <link rel="canonical" href="https://withuai.com/">
 <link rel="alternate" hreflang="ja" href="https://withuai.com/">
 <link rel="alternate" hreflang="en" href="https://withuai.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://withuai.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HugMap | 知る・遊ぶ・残す — With U">
-<meta property="og:description" content="発達のヒント、毎日の遊び、日々やリハビリの記録。HugMapはお子さまのペースに寄り添い、家族や支援者との共有を支えます。">
+<meta property="og:title" content="HugMap｜子育ては、わが子のペースで。">
+<meta property="og:description" content="HugMapのAIバディに遊びや関わり方を相談。お子さまの成長を記録し、家族や支援者と共有できます。iPhone・iPadはApp Storeから。Android版はクローズドテスト中です。">
 <meta property="og:url" content="https://withuai.com/">
 <meta property="og:image" content="https://withuai.com/assets/images/home/team-park.webp">
 <meta property="og:locale" content="ja_JP">
 <link rel="icon" href="assets/images/logo/favicon/favicon.svg?v=hugmap-transparent-2">
-<link rel="stylesheet" href="./assets/css/home.css?v=type-4">
-<script src="./assets/js/home.js" defer></script>
-<link rel="stylesheet" href="./assets/css/storybooks.css?layout=brand-cards"><link rel="stylesheet" href="assets/css/site-chrome.css?v=4">
-<script src="assets/js/site-chrome.js" defer></script>
+<link rel="stylesheet" href="assets/css/site-chrome.css?v=7">
+<link rel="stylesheet" href="./assets/css/home.css?v=guide-5">
+<noscript><style>
+      .buddyChoices, #buddySample, #sample, .copy .tiny, .journal a, #partners button, #screens, .switchTopic {display:none}
+      #talk .buddyStage[hidden] {display:grid !important}
+      #buddy .actions a[hidden] {display:inline-flex !important}
+      @media(max-width:740px){#talk .buddyStage[hidden]{display:block !important}}
+    </style></noscript>
 </head>
 <body class="site-chrome-layout">
-<div id="home-page" aria-label="HugMap — With U">
+<div id="home-page">
 
-<a class="skip-link" href="#wv-top">本文へ移動</a>
-<header id="brand-header"><div class="brand-bar"><a class="brand-logo" href="index.html" aria-label="With U home"><img src="assets/images/logo/logo.svg" alt="With U" width="95" height="40"></a><nav class="brand-desktop" aria-label="メインナビゲーション"><a href="index.html#wv-discover">機能紹介</a><a href="story.html">私たちについて</a><a href="news/index.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a class="brand-language" href="en/index.html" lang="en">English</a></nav><details class="brand-menu"><summary>メニュー</summary><nav aria-label="モバイルナビゲーション"><a href="index.html#wv-discover">機能紹介</a><a href="story.html">私たちについて</a><a href="news/index.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a class="brand-language" href="en/index.html" lang="en">English</a></nav></details></div></header>
+<a class="skip" href="#wv-top">本文へ移動</a>
+<header id="brand-header">
+  <with-u-header page="home"></with-u-header>
+  <div class="brand-bar header-fallback"><a href="index.html">With U</a><a href="#wv-start">ダウンロード</a></div>
+</header>
 <main id="wv-top" tabindex="-1">
-<section class="wv-hero">
-<div>
-<div class="wv-kicker">お子さまの「いま」と、その先へ。</div>
-<h1>知る。遊ぶ。残す。<br>成長を、いっしょに。</h1>
-<p>子どもの発達を知り、遊びを見つけ、<br>成長を記録して家族や支援者と共有するアプリです。</p>
-<div class="hero-actions"><a class="wv-cta" href="#buddy-access">バディ版を先行体験</a><a class="wv-link" href="#wv-discover">できることを見る</a></div></div>
-<img src="./assets/images/home/team-park.webp" width="1536" height="1024" decoding="async" fetchpriority="high" alt="公園でシャボン玉を楽しむミモ、ルーク、ルミと、ボールを持つゲン">
-</section>
-<section class="wv-feature" id="wv-discover"><span id="wv-notice" class="section-anchor" aria-hidden="true"></span>
-<div class="wv-photo home-screen-gallery"><div class="home-screen-switch" role="group" aria-label="アプリ画面を選ぶ" hidden><button type="button" data-screen="0" aria-controls="app-screen-0" aria-pressed="true">姿を探す</button><button type="button" data-screen="1" aria-controls="app-screen-1" aria-pressed="false">発達の解説</button></div><figure id="app-screen-0" class="home-app-screen"><img class="wv-screen" src="./assets/images/home/discovery-ja.webp" width="780" height="1688" decoding="async" loading="lazy" alt="歩いて移動する姿を探す、日本語の発達画面"><figcaption class="wv-label">姿を探す</figcaption></figure><figure id="app-screen-1" class="home-app-screen"><img class="wv-screen" src="./assets/images/home/development-ja.webp" width="780" height="1688" decoding="async" loading="lazy" alt="身ぶりやサインで伝える姿を解説する、日本語の発達画面"><figcaption class="wv-label">発達の解説</figcaption></figure></div>
-<div class="wv-copy">
-<div class="wv-kicker">小さな変化に、気づく。</div>
-<h2>「こんな姿、あったね」が<br>成長の手がかりに。</h2>
-<p>にぎる、つまむ、気持ちを伝える。<br>イラストで見つけて、発達の歩みを振り返る。</p>
-<div class="wv-tags"><span>発達の情報</span><span>発見の記録</span><span>変化を振り返る</span></div></div>
-</section>
-<section class="wv-feature wv-play-feature" id="wv-play">
-<div class="wv-copy">
-<div class="wv-kicker">いつもの時間が、関わりのきっかけに。</div>
-<h2>毎日の遊びと関わりに、<br>「やってみよう」を。</h2>
-<p>身近なものや、いつものやり取りから。<br>遊び方を見て、試した様子を記録できます。</p></div>
-<figure class="home-play-card">
-<div class="home-play-label">遊び・関わりのアイディア</div>
-<img src="./assets/images/home/play-gesture-ja.webp" width="562" height="595" decoding="async" loading="lazy" alt="食べることを身振りで伝える子どものイラスト">
-<figcaption><h3>「食べる」を身振りで伝えよう</h3><p>食事の前に「食べよう」と声をかけ、指を口へ運ぶ身振りを見せます。</p><span class="wv-label">アプリの遊び紹介より</span></figcaption>
-</figure>
-</section>
-<section class="wv-feature" id="wv-record">
-<div class="wv-record-sample">
-<div class="wv-record-heading">リハビリの日<span>記録イメージ</span></div>
-<img src="./assets/images/home/record-photo.webp" width="786" height="489" decoding="async" loading="lazy" alt="リハビリ中のお子さまの様子">
-<div class="wv-record-text">今日取り組んだこと、気づいたこと。<br>写真や動画といっしょに。</div>
-<div class="wv-label">写真を使った紹介イメージ</div></div>
-<div class="wv-copy">
-<div class="wv-kicker">おうちも、リハビリも。</div>
-<h2>その日の様子を、<br>あとから見返せる。</h2>
-<p>夢中になった遊びや、練習した動き。<br>残しておくと、次の相談にもつながります。</p>
-<div class="wv-tags"><span>写真・動画・音声</span><span>日々の記録</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20C10 18 2 13 2 8.4 2 2.7 9 1.3 12 6.3 15 1.3 22 2.7 22 8.4 22 13 14 18 12 20Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+
+<section class="hero wrap">
+<div class="intro">
+<div class="app"><img src="./assets/images/logo/favicon/favicon.svg" decoding="async" alt="">HugMap</div>
+<h1>子育ては、<br>わが子のペースで。</h1>
+<div class="parentStory">
+  <p class="situations">
+    <span>初めての子育て</span>
+    <span>ゆっくりな成長</span>
+    <span>発達のでこぼこ</span>
+  </p>
+  <p class="heartfelt"><strong>「この子のために、何から始めたらいいんだろう」</strong>誰に何を聞けばいいのかもわからず、<span>広い海にひとり浮かぶような心細さを感じる夜も。</span></p>
+  <p>そんな夜は、今日あったことをひとつ、<span>HugMapのAIバディに話してみませんか。</span></p>
 </div>
+<div class="actions"><a class="btn primary" href="#buddy">相談例を見る <svg aria-hidden="true"><use href="#down"/></svg></a><a href="#partners" class="link">支援者の方へ <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+
+</div>
+<img class="heroArt" src="./assets/images/home/team-park.webp" fetchpriority="high" alt="公園でシャボン玉やボール遊びを楽しむミモ、ルーク、ルミ、ゲン">
 </section>
-<section class="wv-sharing" id="wv-share">
-<div class="wv-sharing-head">
-<img src="./assets/images/home/pocket.webp" width="220" height="242" decoding="async" loading="lazy" alt="整理をお手伝いする、ぽけっとさん">
-<div>
-<div class="wv-kicker">残したことを、支える人へ。</div>
-<h2>その子のことが、<br>伝わるかたちに。</h2></div></div>
+<section id="entry" aria-labelledby="concernTitle">
+  <div class="wrap center">
+    <h2 id="concernTitle">こんなこと、ありませんか？</h2>
+    <div class="entryGrid">
+      <a href="#buddy"><img src="./assets/images/home/guide/voice.webp" loading="lazy" alt=""><strong>誰に聞いたらいいんだろう？</strong><span>相談例を見る <svg aria-hidden="true"><use href="#down"/></svg></span></a>
+      <a href="#discover"><img src="./assets/images/home/guide/notice.webp" loading="lazy" alt=""><strong>うちの子、成長してるかな？</strong><span>姿を見つける <svg aria-hidden="true"><use href="#down"/></svg></span></a>
+      <a href="#play"><img src="./assets/images/home/guide/build.webp" loading="lazy" alt=""><strong>この子に合う遊びは？</strong><span>遊びを見る <svg aria-hidden="true"><use href="#down"/></svg></span></a>
+      <a href="#record"><img class="entryTeacher" src="./assets/images/home/guide/teacher.webp" loading="lazy" alt=""><strong>この子のこと、もっと伝えたい</strong><span>記録の見本を見る <svg aria-hidden="true"><use href="#down"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="wrap block center" id="buddy" data-current="mimo" aria-labelledby="buddyTitle">
+  <span id="picture-books" class="anchor" aria-hidden="true"></span><span id="books-title" class="anchor" aria-hidden="true"></span>
 
-<div class="home-more-features" id="more-features"><h3>ほかにできること</h3><ul><li>サポートブックにまとめる</li><li>家族や支援者と共有する</li><li>AIで動画の動きを振り返る</li><li>予定と記録をカレンダーで見る</li><li>声で日々の記録を残す</li><li>書類をスキャンして整理する</li></ul></div></section>
-<section class="story-shelf buddy-section" id="picture-books" aria-labelledby="books-title"><div class="storybook-heading"><p class="storybook-kicker">HUGMAP BUDDIES <span class="release-label">先行体験版</span></p><h2 id="books-title">きみと、<wbr>おうちの人のバディ。</h2><p>気になることを相談し、その子に合う関わり方を一緒に考えるAIの仲間です。</p></div><div class="buddy-grid"><article class="buddy-card buddy-mimo"><div class="buddy-portrait"><img src="./assets/images/home/kotori.webp" alt="ミモ" loading="lazy" decoding="async"></div><div class="buddy-copy"><h3>ミモ</h3><p>歌とおしゃべりが好きな、聞き上手。声や仕草の「伝えたい」に耳をすませます。</p><a class="buddy-book" href="./stories/hello-mimo/index.html#cover">ミモを絵本で知る</a></div></article><article class="buddy-card buddy-luke"><div class="buddy-portrait"><img src="./assets/images/home/risu.webp" alt="ルーク" loading="lazy" decoding="async"></div><div class="buddy-copy"><h3>ルーク</h3><p>よく見て、作って、試す発明家。道具や環境を工夫して「じぶんで」を応援します。</p><a class="buddy-book" href="./stories/hello-luke/index.html#cover">ルークを絵本で知る</a></div></article><article class="buddy-card buddy-gen"><div class="buddy-portrait"><img src="./assets/images/home/gen.webp" alt="ゲン" loading="lazy" decoding="async"></div><div class="buddy-copy"><h3>ゲン</h3><p>一緒に動くのが大好きな、はりきり屋。その子に合うペースで、小さな挑戦を楽しみます。</p><a class="buddy-book" href="./stories/hello-gen/index.html#cover">ゲンを絵本で知る</a></div></article></div><div class="buddy-footer"><p class="access-note">バディとの相談は、招待制の先行体験で。</p><a class="wv-outline" href="#buddy-access">バディと使うHugMapを体験する</a></div></section>
-<section class="wv-section home-founder" aria-labelledby="founder-title">
-<div class="home-founder-copy"><h2 id="founder-title">親も子も、<wbr>共に育つ場所に。</h2>
-<p>ダウン症のある第二子を育てる中で、私自身、知識に助けられ、人との対話に支えられ、子どもからたくさんのことを教わってきました。保護者が少し肩の力を抜いて、わが子と自分を見つめられる。そんな場所をつくりたいと思っています。</p><a class="wv-link" href="./story.html">With Uのはじまり</a><p class="home-founder-name">つくった人・Ting</p></div>
+  <h2 id="buddyTitle">バディに聞いてみよう。</h2>
+  <p class="buddySources">AIバディは、専門職監修のQ&amp;Aや専門機関の情報も参考にします。</p>
+  <div class="buddyChoices" role="group" aria-label="相談相手を選ぶ">
+    <button data-buddy="mimo" aria-pressed="true" aria-controls="talk">
+      <span class="buddyPose"><img class="rest" src="./assets/images/home/guide/mimo-rest.webp" loading="lazy" alt=""><img class="hello" src="./assets/images/home/guide/mimo-hello.webp" loading="lazy" alt=""></span>
+      <strong>ミモ</strong>
+      <small>ことば・やりとり</small>
+      <span class="buddyReviewer">言語聴覚士 監修</span>
+    </button>
+    <button data-buddy="luke" aria-pressed="false" aria-controls="talk">
+      <span class="buddyPose"><img class="rest" src="./assets/images/home/guide/luke-rest.webp" loading="lazy" alt=""><img class="hello" src="./assets/images/home/guide/luke-hello.webp" loading="lazy" alt=""></span>
+      <strong>ルーク</strong>
+      <small>手先・感覚・生活</small>
+      <span class="buddyReviewer">作業療法士 監修</span>
+    </button>
+    <button data-buddy="gen" aria-pressed="false" aria-controls="talk">
+      <span class="buddyPose"><img class="rest" src="./assets/images/home/guide/gen-rest.webp" loading="lazy" alt=""><img class="hello" src="./assets/images/home/guide/gen-hello.webp" loading="lazy" alt=""></span>
+      <strong>ゲン</strong>
+      <small>からだ・運動</small>
+      <span class="buddyReviewer">理学療法士 監修</span>
+    </button>
+    <button data-buddy="lumi" aria-pressed="false" aria-controls="talk">
+      <span class="buddyPose"><img class="rest" src="./assets/images/home/guide/scribe.webp" loading="lazy" alt=""><img class="hello" src="./assets/images/home/guide/lumi.webp" loading="lazy" alt=""></span>
+      <strong>ルミ</strong>
+      <small>気持ち・行動</small>
+      <span class="buddyReviewer">公認心理師 監修</span>
+    </button>
+  </div>
+  <div id="talk" aria-live="polite" aria-atomic="true">
+    <!-- FAQ-K013, FAQ-C008, FAQ-J005, FAQ-K008 -->
+    <div class="buddyStage" data-chat="mimo">
+      <h3 class="ask">まだことばが出なくて心配です。家でのやりとりを増やすには？</h3>
+      <figure class="sceneArt"><img loading="lazy" src="./assets/images/home/guide/mimo-pointing.webp" alt="ミモと子どもが棚の犬のぬいぐるみを一緒に指さし、手渡す様子。"></figure>
+      <div class="answer">
+        <strong>ミモ</strong>
+        <p>視線や身ぶり、指さしも立派なコミュニケーションだよ。ぬいぐるみに手を伸ばしたら「わんわん、ほしい？」と聞いて、しぐさや表情を見てみよう。</p>
+        <p>「見て！」と言うように指さしたら、一緒に見て「わんわんだね」。にっこりしたら「かわいいね」と返してみて。こうして同じものを見て、興味を分かち合うのが「共同注意」だよ。</p>
+      </div>
+    </div>
+    <!-- FAQ-F004 -->
+    <div class="buddyStage" data-chat="luke" hidden>
+      <h3 class="ask">毎朝、同じＴシャツしか着たがりません。ほかの服だと首元を引っ張って泣くんです。</h3>
+      <figure class="sceneArt"><img class="sceneWash" loading="lazy" src="./assets/images/home/guide/wash.svg" alt=""><img loading="lazy" src="./assets/images/home/guide/clothes.webp" alt="子どもがシャツの首元に触れ、ルークがそばで見ている"></figure>
+      <div class="answer">
+        <strong>ルーク</strong>
+        <p>肌ざわりの感じ方は人それぞれ。小さなタグや縫い目でも、首にチクチク当たってつらいのかも。</p>
+        <p>２枚の襟の裏を触り比べてみよう。タグが気になるようなら、首元にタグのない服を試してみてね。</p>
+      </div>
+    </div>
+    <!-- FAQ-C153 -->
+    <div class="buddyStage" data-chat="gen" hidden>
+      <h3 class="ask">階段はひとりで上れるのに、下りるときだけ怖がるのはどうして？</h3>
+      <figure class="sceneArt"><img class="sceneWash" loading="lazy" src="./assets/images/home/guide/wash.svg" alt=""><img loading="lazy" src="./assets/images/home/guide/stairs.webp" alt="手すりを持って階段を下りる子どもを、ゲンが下の段から見守っている"></figure>
+      <div class="answer">
+        <strong>ゲン</strong>
+        <p>一段下に足を伸ばすとき、もう片方の脚で体を支えて、ひざをゆっくり曲げるんだ。バランスと力加減が難しいんだよ。</p>
+        <p>怖がるときは無理せずに。試すなら、手すりを握ったお子さんを大人が下から支えて、最後の一段から。</p>
+      </div>
+    </div>
+    <!-- FAQ-N010 -->
+    <div class="buddyStage" data-chat="lumi" hidden>
+      <h3 class="ask">園では楽しく過ごしているそうですが、家に帰ると毎日のように泣いたり怒ったりします。私の接し方が悪いのでしょうか？</h3>
+      <figure class="sceneArt"><img class="sceneWash" loading="lazy" src="./assets/images/home/guide/wash.svg" alt=""><img loading="lazy" src="./assets/images/home/guide/lumi.webp" alt="ルミ"></figure>
+      <div class="answer">
+        <strong>ルミ</strong>
+        <p>自分を責めなくていいよ。園で一日頑張ったぶん、ほっとできる家で疲れが出ることもあるんだ。</p>
+        <p>帰ったら、園での話を聞く前に、おやつや静かな時間でひと休み。何をすると落ち着いたかを先生に伝えて、「園でも疲れが見える時間はありますか？」と聞いてみよう。</p>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="#get">アプリで相談する <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="link" id="buddySample" data-chat="lumi" hidden>家庭と園の記録例を見る <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <a class="link buddyStory" data-chat="mimo" href="./stories/hello-mimo/index.html#cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>ミモを絵本で知る</a>
+    <a class="link buddyStory" data-chat="luke" href="./stories/hello-luke/index.html#cover" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>ルークを絵本で知る</a>
+    <a class="link buddyStory" data-chat="gen" href="./stories/hello-gen/index.html#cover" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>ゲンを絵本で知る</a>
+  </div>
+  <p class="tiny">AIバディは診断や発達の判定を行いません。</p>
+</section>
+<section id="discover" class="wrap block center" aria-label="成長コレクション">
+  <span id="wv-discover" class="anchor" aria-hidden="true"></span><span id="wv-notice" class="anchor" aria-hidden="true"></span>
+
+  <h2>「こんな姿、うちでも見た！」</h2>
+  <p class="lead">わが子の成長を感じた瞬間を、写真や動画で残そう。</p>
+  <div id="topicTabs" role="group" aria-label="成長のテーマ"></div>
+  <div id="feature" aria-live="polite"><noscript><div class="scenes"><figure class="scene"><img loading="lazy" src="./assets/images/home/guide/scene-138.webp" alt=""><figcaption>座って、支えによりかかる</figcaption></figure><figure class="scene"><img loading="lazy" src="./assets/images/home/guide/scene-74.webp" alt=""><figcaption>座って、おもちゃへ手をのばす</figcaption></figure><figure class="scene"><img loading="lazy" src="./assets/images/home/guide/scene-64.webp" alt=""><figcaption>座って、ボールをころころ</figcaption></figure></div></noscript></div>
+  <div id="previewShortcut" hidden>
+    <button type="button" id="saved" class="link"><svg aria-hidden="true"><use href="#heart"/></svg><span></span></button>
+    <button class="link" data-action="sample">サポートブックの見本を見る <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="tiny"></p>
+  </div>
+  <a class="link" href="#play" id="related">遊びを見る</a>
+  <p class="tiny">発達の順番やペースは一人ひとり違います。</p>
 </section>
 
-<section class="testimonials-section" id="all-voices" aria-labelledby="voices-title">
-            <div class="testimonials-header">
-                <div class="testimonials-label">User's Voice</div>
-                <h2 class="testimonials-title" id="voices-title">ユーザーの声</h2><p class="access-note">公開中のHugMapをご利用の方から</p>
+<section id="play" aria-labelledby="playTitle">
+  <span id="wv-play" class="anchor" aria-hidden="true"></span>
 
-            </div>
-            <div class="testimonials-container">
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-                        <p class="testimonial-text">入力した情報がサポートブックにまとめられるのが感動しました！これは画期的で便利です！ところどころ書かれているメッセージが温かくて、作成者の愛を感じました。</p>
-                        <div class="testimonial-footer">
-                            <div class="testimonial-avatar avatar-orange">A</div>
-                            <div class="testimonial-user-info">
-                                <div class="testimonial-user-name">A.K さん</div>
-                                <div class="testimonial-user-role">保護者</div>
-                            </div>
-                            <div class="testimonial-stars" aria-label="5つ星">
-                                <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span>
-                            </div>
-                        </div>
-                    </div>
+  <div class="wrap block playSpread">
+    <div class="playIntro">
+      <h2 id="playTitle">今日は、何して遊ぼう？</h2>
+    </div>
+    <div id="playPicture"><img loading="lazy" src="./assets/images/home/guide/play-gen.webp" alt=""></div>
+    <div id="playCard" aria-live="polite"><h3>ボールを受け止めて、転がし返そう</h3><p>向かい合って、やわらかいボールをゆっくりころころ。お子さんの手元に届いたら、少し待ってみよう。</p></div>
+    <a class="switchTopic" href="#discover">ほかのテーマを選ぶ</a>
+    <a href="#get" class="link playMore">アプリでほかの遊びを探す <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</section>
+<section id="record" aria-labelledby="recordTitle">
+  <span id="wv-record" class="anchor" aria-hidden="true"></span>
 
-                    <div class="testimonial-card">
-                        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-                        <p class="testimonial-text">座れるか座れないかのゼロイチではなく、その中間にも発達はあると知れて嬉しい。発達段階の解説や「やってみよう」の取り組みアドバイスが具体的で、実践しやすいです。</p>
-                        <div class="testimonial-footer">
-                            <div class="testimonial-avatar avatar-yellow">S</div>
-                            <div class="testimonial-user-info">
-                                <div class="testimonial-user-name">S.Y さん</div>
-                                <div class="testimonial-user-role">保護者</div>
-                            </div>
-                            <div class="testimonial-stars" aria-label="5つ星">
-                                <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span>
-                            </div>
-                        </div>
-                    </div>
+  <div class="wrap block notebook">
+    <div class="copy">
+      <h2 id="recordTitle">おうちでの発見を、<br>家族や先生に。</h2>
+      <p>好きな遊び、苦手なこと、気持ちの伝え方。先生にサポートブックを渡したり、アプリに招待して一緒に記録したりできます。</p>
+      <button class="link" id="sample">サポートブックの1ページを見る <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="tiny">選んだ姿は再読み込みで消え、アプリには送信されません。</p>
+    </div>
+    <div class="journal">
+      <div class="journalTop"><h3 id="albumTitle">おうちでの様子</h3><span id="badge">記録例</span></div>
+      <div id="album"><img loading="lazy" src="./assets/images/home/guide/scene-46.webp" alt=""><p>寝る前に絵本を２冊見せると、大好きなくまの表紙をじっと見てから、手を伸ばします。</p></div>
+      <a class="inline" href="#discover">姿を選ぶ</a>
+      <img src="./assets/images/home/guide/scribe.webp" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+<section id="partners" class="wrap block" aria-labelledby="partnerTitle">
+  <span id="wv-share" class="anchor" aria-hidden="true"></span>
 
-                    <div class="testimonial-card">
-                        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-                        <p class="testimonial-text">初めてできるようになったことを記入しておけるのは、見返した時に思い出に残っていいなと思います。記入項目が細かく指定されていて、親としても子の様子を把握しやすいです。</p>
-                        <div class="testimonial-footer">
-                            <div class="testimonial-avatar avatar-twilight">M</div>
-                            <div class="testimonial-user-info">
-                                <div class="testimonial-user-name">M.I さん</div>
-                                <div class="testimonial-user-role">保護者</div>
-                            </div>
-                            <div class="testimonial-stars" aria-label="5つ星">
-                                <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span>
-                            </div>
-                        </div>
-                    </div>
+  <div class="partnerIntro">
+    <strong class="audience">支援者の方へ</strong>
+    <h2 id="partnerTitle"><span>その子を知ることから、</span><span>支援は始まる。</span></h2>
+    <p>家族だからこそ、知っていること。<br>支援者だからこそ、気づけること。</p>
+  </div>
+  <img class="partnerScene" src="./assets/images/home/guide/teacher.webp" loading="lazy" alt="">
+  <div class="partnerCopy">
+    <p>ご家族のサポートブックには、家での工夫が詰まっています。保護者から「編集者」として招待されると、園や支援先での発見も記録できます。</p>
+    <figure>
+      <figcaption>先生のひとこと（例）</figcaption>
+      <blockquote id="reply">「園でも２冊見せて待ってみたら、今日はくまの絵本を選んで、私のひざに乗せてくれましたよ」</blockquote>
+    </figure>
+    <button class="link" data-action="sample">サポートブックの見本を見る <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+<section id="voices" class="wrap block center">
+  <span id="all-voices" class="anchor" aria-hidden="true"></span><span id="voices-title" class="anchor" aria-hidden="true"></span><span id="founder-title" class="anchor" aria-hidden="true"></span>
 
-                    <div class="testimonial-card">
-                        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-                        <p class="testimonial-text">保護者様のご負担を減らし、支援員にとっても必要な情報にアクセスできる、双方向に価値のあるアプリだと感じています。民間ならではのフットワークで繋がれるツールとしても期待感が大きいです。</p>
-                        <div class="testimonial-footer">
-                            <div class="testimonial-avatar avatar-honey">T</div>
-                            <div class="testimonial-user-info">
-                                <div class="testimonial-user-name">T.M さん</div>
-                                <div class="testimonial-user-role">児童発達支援事業者</div>
-                            </div>
-                            <div class="testimonial-stars" aria-label="5つ星">
-                                <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-<section class="wv-end" id="wv-start" aria-labelledby="access-title">
-<h2 id="access-title">HugMapを、家族の毎日に。</h2>
-<div class="access-grid"><article class="access-card access-pilot" id="buddy-access"><p class="access-kicker">招待制の先行体験 · iOS・Android対応</p><h3>バディと、毎日の「どうしよう」を一緒に。</h3><p>参加条件とインストール方法をメールでご案内します。</p><a class="wv-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdENyPs5MUOpU_b3fl_a73ss76PDeeH_n2lgcozPALKYtyI9Q/viewform?hl=ja" target="_blank" rel="noopener">先行体験に申し込む</a><p class="access-note">Googleフォームへ移動します。</p></article><aside class="public-app"><div><h3>公開中のアプリを使う</h3><p>記録と共有の機能は、今すぐご利用いただけます。</p><a class="access-secondary" href="./services.html">公開中の機能を見る</a></div><a href="https://apps.apple.com/jp/app/hugmap/id6743437199" target="_blank" rel="noopener"><img src="./assets/images/app/badge-app-store.svg" alt="App Storeからダウンロード" width="140" height="46"></a></aside></div></section>
-<section class="wv-contact" aria-label="お問い合わせ">
+<h2>保護者の声</h2>
+<div class="quotes"><figure><img src="./assets/images/home/guide/steps-art.webp" loading="lazy" alt=""><blockquote>座れるか座れないかのゼロイチではなく、その中間にも発達はあると知れて嬉しい。発達段階の解説や「やってみよう」の取り組みアドバイスが具体的で、実践しやすいです。</blockquote><figcaption>S.Y さん　保護者</figcaption></figure>
+<figure><img src="./assets/images/home/guide/share-art.webp" loading="lazy" alt=""><blockquote>入力した情報がサポートブックにまとめられるのが感動しました！これは画期的で便利です！ところどころ書かれているメッセージが温かくて、作成者の愛を感じました。</blockquote><figcaption>A.K さん　保護者</figcaption></figure></div>
+<details class="more-voices"><summary>ほかの保護者・支援者の声</summary><div class="quotes">
+  <figure><blockquote>初めてできるようになったことを記入しておけるのは、見返した時に思い出に残っていいなと思います。記入項目が細かく指定されていて、親としても子の様子を把握しやすいです。</blockquote><figcaption>M.I さん · 保護者</figcaption></figure>
+  <figure><blockquote>保護者様のご負担を減らし、支援員にとっても必要な情報にアクセスできる、双方向に価値のあるアプリだと感じています。民間ならではのフットワークで繋がれるツールとしても期待感が大きいです。</blockquote><figcaption>T.M さん · 児童発達支援事業者</figcaption></figure>
+</div></details>
+<a class="link" href="./story.html">HugMapをつくったきっかけ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<section id="faq" class="wrap block"><div class="faqTitle"><h2>よくある質問</h2><img src="./assets/images/home/guide/reading.webp" loading="lazy" alt=""></div><div>
+<details><summary>どんなときに使えますか？</summary><p>気になることを相談したいとき、遊びを探すとき、家での様子を先生に伝えたいときに使えます。</p></details>
+<details><summary>無料で始められますか？</summary><p>iPhone・iPad版はApp Storeから無料でダウンロードできます。Android版はテスト参加の手続きが必要です。<a href="#get">入手方法を見る</a></p></details>
+<details><summary>どこから始めたらいいですか？</summary><p>今気になっていることを、バディにひとつ聞いてみてください。今日のしぐさをイラストで記録することから始めても大丈夫です。</p></details>
+<details><summary>子どもの情報はどのように扱われますか？</summary><p>この体験ページは、選んだ姿を外部に送信しません。アプリでの情報の取り扱いについては、<a href="./privacy-ja.html">プライバシーポリシー</a>をご覧ください。</p></details>
+<details id="more-features"><summary>ほかにできること</summary><ul><li>サポートブックにまとめる</li><li>家族や支援者と共有する</li><li>AIで動画の動きを振り返る</li><li>予定と記録をカレンダーで見る</li><li>声で日々の記録を残す</li><li>書類をスキャンして整理する</li></ul></details>
+</div></section>
+<section id="closing" class="center" aria-labelledby="closingTitle">
+  <div class="wrap">
+    <h2 id="closingTitle">わが子の小さな一歩を、<br>一緒に喜んでくれる人がいる。</h2>
+    <p class="sharedThought">家族と先生が気づきを分かち合うたび、<br>この子の世界が少しずつ広がっていく。</p>
+    <img class="walking" src="./assets/images/home/guide/walking.webp" loading="lazy" alt="ミモ、ルーク、ルミ、ゲンが並んでお散歩">
+    <p class="signoff"><span>その子のペースで、</span><span>その子の可能性を、みんなで。</span></p>
+  </div>
+</section>
+<section id="get" aria-label="ダウンロード">
+  <span id="wv-start" class="anchor" aria-hidden="true"></span><span id="buddy-access" class="anchor" aria-hidden="true"></span><span id="access-title" class="anchor" aria-hidden="true"></span>
+<div class="wrap block center">
+<div class="app"><img src="./assets/images/logo/favicon/favicon.svg" decoding="async" alt="">HugMap</div>
+<div class="installs">
+<article id="public-app"><img src="./assets/images/app/qr-ios.svg" loading="lazy" alt="App StoreのQRコード"><div><h3>iPhone・iPad</h3><a class="btn dark" href="https://apps.apple.com/jp/app/hugmap/id6743437199">App Storeで入手 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article id="android" tabindex="-1"><img src="./assets/images/app/qr-android-ja.svg" loading="lazy" alt="Android版の参加手順を開くQRコード"><div><h3>Android テスト版</h3><details id="android-steps">
+      <summary class="btn">参加方法を見る</summary>
+      <div class="instructions">
+        <p>Google Play と同じアカウントでテストに参加してください。</p>
+        <ol>
+      <li>
+        <a href="https://groups.google.com/g/hugmap-android-testers/about" target="_blank" rel="noopener">Google グループに参加</a>
+        <p>新しいタブで「グループに参加」を選び、ここに戻ります。</p>
+      </li>
+      <li>
+        <a href="https://play.google.com/apps/testing/com.withuai.withu" target="_blank" rel="noopener">テスターに登録</a>
+        <p>「テスターになる」を選んで戻ります。登録済みの方は手順3へ。</p>
+      </li>
+      <li>
+        <a href="https://play.google.com/store/apps/details?id=com.withuai.withu" target="_blank" rel="noopener">Google Play でインストール</a>
+      </li>
+    </ol>
+    <details>
+      <summary>アプリが表示されないときは？</summary>
+      <p>グループとGoogle Playのアカウントが同じか確認し、参加直後は少し待って再度お試しください。お使いの端末によっては参加できない場合があります。 <a href="contact.html">お問い合わせ</a></p>
+    </details>
+      </div>
+    </details></div></article>
+</div><button class="inline" id="screens">アプリ画面を見る</button>
+<div class="contact">
 <p>施設での導入・連携をご検討の方へ</p>
-<a class="wv-outline" href="./contact.html">お問い合わせ</a>
-</section>
-</main>
-<footer id="brand-footer"><div class="brand-footer-inner"><span>© With U. All rights reserved.</span><nav aria-label="フッターナビゲーション"><a href="index.html#wv-discover">機能紹介</a><a href="story.html">私たちについて</a><a href="news/index.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a class="brand-language" href="en/index.html" lang="en">English</a><a href="https://www.instagram.com/withu_hugmap/" target="_blank" rel="noopener">Instagram</a></nav><div class="brand-legal"><a href="privacy-ja.html">プライバシーポリシー</a><a href="terms-ja.html">利用規約</a></div></div></footer>
-
+<a class="link" href="./contact.html">お問い合わせ</a>
+</div></div></section></main>
+<footer id="brand-footer"><div class="brand-footer-inner"><span>© With U. All rights reserved.</span><nav aria-label="フッターナビゲーション"><a href="#buddy">機能紹介</a><a href="story.html">私たちについて</a><a href="news/index.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a class="brand-language" href="en/index.html" lang="en">English</a><a href="https://www.instagram.com/withu_hugmap/" target="_blank" rel="noopener">Instagram</a></nav><div class="brand-legal"><a href="privacy-ja.html">プライバシーポリシー</a><a href="terms-ja.html">利用規約</a></div></div></footer>
 </div>
-
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="modalBar"><h2 id="dialogTitle"></h2><button aria-label="閉じる" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="dialogContent"></div></dialog>
+<script type="application/json" id="guide-data">
+{
+  "topics": [
+    {
+      "buddy": "gen",
+      "cover": 64,
+      "scenes": [
+        138,
+        74,
+        64
+      ],
+      "art": "./assets/images/home/guide/play-gen.webp",
+      "name": "おすわり",
+      "link": "ボールで遊んでみる",
+      "playTitle": "ボールを受け止めて、転がし返そう",
+      "hint": "向かい合って、やわらかいボールをゆっくりころころ。お子さんの手元に届いたら、少し待ってみよう。"
+    },
+    {
+      "buddy": "luke",
+      "cover": 4,
+      "scenes": [
+        84,
+        4,
+        136
+      ],
+      "art": "./assets/images/home/guide/play-luke.webp",
+      "name": "積み木",
+      "link": "積み木で遊んでみる",
+      "playTitle": "積み木の電車をつなげよう",
+      "hint": "大きめの積み木をふたつ並べて「がたん、ごとん」。次のひとつを手渡したら、どこにつなげるかな？"
+    },
+    {
+      "buddy": "mimo",
+      "cover": 46,
+      "scenes": [
+        73,
+        46,
+        0
+      ],
+      "art": "./assets/images/home/guide/play-mimo.webp",
+      "name": "伝えたい",
+      "link": "「どっち？」で遊んでみる",
+      "playTitle": "「どっちがいい？」自分の方法で選ぼう",
+      "hint": "りんごとバナナを見せて「どっちがいい？」。じっと見ているほうを「これかな？」と差し出してみよう。"
+    }
+  ],
+  "cards": {
+    "0": [
+      "ちょうだい、と手で伝える",
+      "./assets/images/home/guide/scene-0.webp",
+      {
+        "title": "「ちょうだい」の合図は何かな？",
+        "description": "おもちゃがほしいとき、もう一度遊びたいとき。よく見せる手の動きがあるか探してみましょう。",
+        "note": "ボール遊びを止めると、両手を差し出しました。「もう一回？」と聞いたら、こくんとうなずきました。",
+        "tip": "両手を差し出したら、「もう一回？」と聞いてみてください。",
+        "reply": "「園でもボールを転がす手を止めてみたら、両手をこちらへ。『もう一回？』と聞くと、うれしそうに笑ってくれました」"
+      }
+    ],
+    "4": [
+      "積み木をならべて、電車に",
+      "./assets/images/home/guide/scene-4.webp",
+      {
+        "title": "並べた積み木が何に見えるかな？",
+        "description": "道や電車に見立てたり、並べること自体を楽しんだり。お子さんの遊び方に合わせてみましょう。",
+        "note": "積み木を横に並べて電車を作ります。くまのぬいぐるみを乗せるのがお気に入りです。",
+        "tip": "積み木をひとつずつ渡すと、自分でつなげる場所を決めてくれます。",
+        "reply": "「園でも電車を作りました。くまを乗せると、今度はお友だちに積み木を渡して、続きを作っていましたよ」"
+      }
+    ],
+    "46": [
+      "こっちがいい、と選ぶ",
+      "./assets/images/home/guide/scene-46.webp",
+      {
+        "title": "「こっちがいい」をどう伝えているかな？",
+        "description": "ふたつ見せたときの目線や手の動きを見てみましょう。じっと見ることも、選んでいるサインかもしれません。",
+        "note": "寝る前に絵本を２冊見せると、大好きなくまの表紙をじっと見てから、手を伸ばします。",
+        "tip": "急かされると選びにくいようです。２冊見せて、目線や手の動きを少し待ってみてください。",
+        "reply": "「園でも２冊見せて待ってみたら、今日はくまの絵本を選んで、私のひざに乗せてくれましたよ」"
+      }
+    ],
+    "64": [
+      "座って、ボールをころころ",
+      "./assets/images/home/guide/scene-64.webp",
+      {
+        "title": "ボールが転がってくると、どうするかな？",
+        "description": "目で追う、両手で止める、転がし返す。どんな瞬間に表情が変わるか、見てみましょう。",
+        "note": "ボールを転がすと、じっと見つめていました。「ころころ」と言うと、にっこり。",
+        "tip": "ゆっくり転がすと、目で追って楽しみます。手を伸ばすまで少し待ってみてください。",
+        "reply": "「園でも『ころころ』と言ってみたら、にっこり。もう一度転がそうとすると、今度は両手を広げて待っていましたよ」"
+      }
+    ],
+    "73": [
+      "指をさして、これみて",
+      "./assets/images/home/guide/scene-73.webp",
+      {
+        "title": "何を一緒に見たいのかな？",
+        "description": "指さした先を一緒に見て「ほんとだ、いたね」と声をかけたら、どんな表情をするか待ってみましょう。",
+        "note": "外の鳥を指さしたので「ほんとだ、いたね」と言うと、こちらを振り返って笑いました。",
+        "tip": "指さした先を一緒に見て、見つけたものの話をすると喜びます。",
+        "reply": "「お散歩で鳥を見つけて一緒に見ていたら、今度は隣のお友だちにも指さして教えていましたよ」"
+      }
+    ],
+    "74": [
+      "座って、おもちゃへ手をのばす",
+      "./assets/images/home/guide/scene-74.webp",
+      {
+        "title": "手を伸ばすとき、もう片方の手は？",
+        "description": "体を前に傾けたり、片手で体を支えたり。おもちゃに触れる少し前から見てみましょう。",
+        "note": "お気に入りのおもちゃを見つけると、片手を床について、もう片方の手を伸ばしていました。",
+        "tip": "おもちゃは手の届くところに置いて、自分で取ろうとするのを少し待ってください。",
+        "reply": "「好きなおもちゃをそばに置いたら、片手をついて自分で取りました。次は何に手を伸ばすか、一緒に見ていきたいですね」"
+      }
+    ],
+    "84": [
+      "積み木を持って、置いてみる",
+      "./assets/images/home/guide/scene-84.webp",
+      {
+        "title": "積み木を置くとき、指はどう動くかな？",
+        "description": "すぐに手を離すかな？ 少しずつ位置を直すかな？ 置いたあとの指先にも注目してみましょう。",
+        "note": "大きな積み木が好きです。下の積み木を片手で押さえて、もうひとつ重ねていました。",
+        "tip": "大きな積み木をふたつ置いておくと、自分から遊び始めます。",
+        "reply": "「大きな積み木をふたつ出してみました。積んでは崩して、今日は自分からもうひとつ取りに行きましたよ」"
+      }
+    ],
+    "136": [
+      "ふたりで、積み木の橋をつくる",
+      "./assets/images/home/guide/scene-136.webp",
+      {
+        "title": "ふたりで作るとき、どんな合図があるかな？",
+        "description": "積み木を渡す、置く場所をあける、相手の番を待つ。遊びの中のやりとりを探してみましょう。",
+        "note": "一緒に橋を作っていたら、積み木を私に渡して、置いてほしい場所を指さしました。",
+        "tip": "自分で置き場所を決めるのが好きです。目線や指さしを待ってから手伝ってください。",
+        "reply": "「今日は手を出さずに待ってみました。すると積み木をひとつ渡して、橋の端を指さしてくれたんです」"
+      }
+    ],
+    "138": [
+      "座って、支えによりかかる",
+      "./assets/images/home/guide/scene-138.webp",
+      {
+        "title": "座っているとき、どうやって体を支えているかな？",
+        "description": "背中を大人にあずけたり、床に片手をついたり。何をするときにどんな支え方をしているか、見てみましょう。",
+        "note": "私にもたれて座ると、両手があいて、大好きな絵本のページを自分でめくっていました。",
+        "tip": "絵本の時間は、背中をあずけられる人がそばにいると落ち着きます。",
+        "reply": "「今日は私にもたれて、好きなページを何度もめくっていましたよ。おうちではどのページがお気に入りですか？」"
+      }
+    ]
+  },
+  "images": {
+    "lumi": "./assets/images/home/guide/lumi.webp",
+    "discover": "./assets/images/home/discovery-ja.webp",
+    "explain": "./assets/images/home/development-ja.webp"
+  },
+  "lumiSample": {
+    "title": "園から帰ったあとのこと",
+    "note": "夕方４時ごろ、園から帰ってすぐに「今日は何をしたの？」と聞くと、玄関で泣き出しました。",
+    "tip": "静かな部屋で一緒にお茶を飲むと、10分ほどで落ち着きました。園でも疲れが見える時間はありますか？",
+    "reply": "「お迎えの前に、みんなで片づけを始めると耳をふさぐことがあります。明日は静かな場所でひと休みできるようにしてみますね」"
+  },
+  "ui": {
+    "appScreens": "HugMapのアプリ画面",
+    "audience": "HugMap　／　家族・先生へ",
+    "book": "サポートブックの見本",
+    "change": "選び直す",
+    "child": "はるちゃんのこと",
+    "choose": "姿を選ぶ",
+    "create": "アプリで作る",
+    "developmentAlt": "身ぶりやサインの解説",
+    "eg": "記録例",
+    "fictional": "架空のお子さんの記入例です。",
+    "findPictures": "イラストから姿を探す",
+    "get": "アプリを入手",
+    "helps": "こんな関わりがうれしいです",
+    "home": "おうちでの様子",
+    "lastThree": "最後に選んだ3枚を表示しています。",
+    "learnMore": "気になる姿を知る",
+    "listAlt": "歩いて移動する姿の一覧",
+    "makeSample": "見本にまとめる",
+    "noteSource": "文章は最後に選んだイラストの例です。",
+    "previewAction": "サポートブックの見本を見る",
+    "previewLimit": "見本には最後に選んだ3枚が入ります。",
+    "recent": "最近見られた姿",
+    "replyLabel": "先生のひとこと（例）",
+    "returnToPicks": "選んだ姿に戻る",
+    "review": "選んだ{n}枚を確認する",
+    "sample": "サポートブックの1ページを見る",
+    "saved": "見つけた姿",
+    "selected": "今回選んだ姿",
+    "selectionNote": "再読み込みで選択はリセットされます。",
+    "today": "おうちでの様子",
+    "unsave": "ハートをもう一度押すと外せます。再読み込みでリセットされます。"
+  }
+}
+</script>
 </body>
 </html>
