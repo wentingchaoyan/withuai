@@ -16,9 +16,40 @@ FAQのPVだけでなく、利用者が必要な回答を見つけ、読み、Hug
 
 - GA4でホスト名を withuai.com に絞り、ページとスクリーンで閲覧数、イベントで `app_store_click` を見る。人数はユーザー数、延べクリック数はイベント数を使う。
 - `site_language` は ja または en。ボタンの `placement` は header, download, trial_hero, trial_join。ページ内移動やテスト版リンク、FAQ内の `app_cta_click` は含めない。
-- App Store Connect の「獲得 → キャンペーン」で `withuai_web` の初回ダウンロードを確認する。Webのボタン、QR、Safariバナーは共通。QRとバナーはGA4のクリックに含まれず、同意範囲も異なるため、両者を一対一で照合できない。
+- App Store Connect の「獲得 → キャンペーン」で下記の流入元ごとに初回ダウンロードを確認する。Webのボタン、QR、Safariバナー用メタタグは共通。QRとバナーはGA4のクリックに含まれず、同意範囲も異なるため、両者を一対一で照合できない。
 - Appleの集計条件は https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/ を参照。
 - Search Console の https://withuai.com/ で検索パフォーマンスを開き、ページで /en/ を含むURLを絞り込む。英語FAQ一覧は /hugmap_faq_public_v1_en.html 。
+
+## 2027年冬のサイト流入
+
+日英ともに、広告のリンク先はそれぞれ https://withuai.com/ と https://withuai.com/en/ 。
+Instagram限定の広告の「URLパラメータ」欄には次を使う。広告名や個人情報は入れない。
+
+```text
+utm_source=instagram&utm_medium=paid_social&utm_campaign=hugmap_2027winter&utm_id={{campaign.id}}&utm_content={{ad.id}}
+```
+
+| 用途 | utm_source | utm_medium | Apple ct |
+|---|---|---|---|
+| Instagram広告 | instagram | paid_social | ig_paid_2027winter |
+| Instagram通常投稿 | instagram | social | ig_organic |
+| イベント | event | qr | local_event |
+| 支援者からの紹介 | partner | referral | partner_referral |
+| その他、タグなし | | | withuai_web |
+
+Appleには固定のctだけを渡す。有料Instagramは期間中、広告や言語にかかわらず同一ct。
+次期施策で分ける場合は `store-campaign.js` と同名のQR画像を一緒に変更する。
+同意後はサイト内の同一タブのページ遷移時に30分間引き継ぎ、外部・直接の再訪、新しいUTM、拒否で更新または解除する。
+同意前は現在のURLのUTMだけでリンクを決定し、GA4は読み込まない。
+
+日英トップでバディ、成長コレクション、サポートブックの各見出しが50%以上、連続1秒表示されたら、
+それぞれ `buddy_view`, `collection_view`, `supportbook_view` を1ページにつき各1回送る。
+`buddy_select` は表示中と異なるバディボタンを選んだときだけ送る。どのバディかは送らない。
+
+GA4の探索では行を「セッションの手動広告コンテンツ」と「Web site language」、列を上記4イベントと
+`page_view` と `app_store_click`、値をセッション数にする。参照元とメディアでInstagram広告を選ぶ。
+閲覧セッションのうち各イベントが発生した数を比較する。同一セッションで言語を切り替えると両言語の行に含まれる。
+広告単位の初回ダウンロード数に按分しない。
 
 ## 日本語FAQのイベント
 
