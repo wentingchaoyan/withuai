@@ -297,7 +297,13 @@ def write_seo_pages(rows, lang):
 
 def write_discovery_files():
     root = Path(__file__).resolve().parent.parent
-    urls = [f"{SITE_URL}/", f"{SITE_URL}/services.html", f"{SITE_URL}/hugmap_faq_public_v1.html", f"{SITE_URL}/hugmap_faq_public_v1_en.html"]
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/en/"]
+    for prefix in ("", "en/"):
+        urls.extend(f"{SITE_URL}/{prefix}{path}" for path in (
+            "story.html", "contact.html", "news/", "stories/",
+            "stories/hello-gen/", "stories/hello-luke/", "stories/hello-mimo/",
+        ))
+    urls.extend([f"{SITE_URL}/hugmap_faq_public_v1.html", f"{SITE_URL}/hugmap_faq_public_v1_en.html"])
     for directory in (root / "faq", root / "en/faq"):
         if directory.exists():
             urls.extend(f"{SITE_URL}/{p.relative_to(root).as_posix()}" for p in sorted(directory.glob("*.html"))

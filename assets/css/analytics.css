@@ -1,0 +1,23 @@
+.withu-consent[hidden] { display: none !important; }
+.withu-consent {
+  box-sizing: border-box; position: fixed; z-index: 10000;
+  bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(680px, calc(100% - 28px)); padding: 16px 20px;
+  display: flex; gap: 16px; align-items: center;
+  background: #fffdf9; color: #392520; border: 1px solid #e6ded8; border-radius: 18px;
+  box-shadow: 0 6px 32px #3d251624; text-align: left;
+}
+.withu-consent p { margin: 0; color: inherit; font: 14px/1.65 system-ui, sans-serif; }
+.withu-consent div { display: flex; gap: 8px; }
+.withu-consent button, button.withu-settings {
+  font: 600 14px/1.4 system-ui, sans-serif; cursor: pointer; color: #792641;
+  background: white; border: 1px solid #ad8390; border-radius: 22px;
+  padding: 9px 15px; min-height: 42px; white-space: nowrap;
+}
+.withu-consent button { flex: 1; }
+.withu-consent button:is(:hover,:focus-visible) { background: #f8ebea; }
+button.withu-settings { display: block; padding: 4px; background: transparent; color: inherit; font-size: 12px; border: 0; text-decoration: underline; }
+body > button.withu-settings { margin: 8px auto; color: #792641; }
+@media (max-width: 640px) {
+  .withu-consent { display: grid; padding: 14px 16px; gap: 10px; }
+}

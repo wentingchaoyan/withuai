@@ -37,7 +37,7 @@
       ? (english ? 'How to join the beta' : 'Android版の入手方法')
       : (english ? 'Get HugMap' : 'ダウンロード');
     const section = android ? '#android' : '#wv-start';
-    const href = appleMobile ? 'https://apps.apple.com/jp/app/hugmap/id6743437199'
+    const href = appleMobile ? 'https://apps.apple.com/app/apple-store/id6743437199?pt=126644483&ct=withuai_web&mt=8'
       : (page === 'home' ? section : new URL(paths.home + section, home));
     return `<a class="header-download" href="${href}" ${appleMobile ? `aria-label="${label} · App Store"` : ''}>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>${label}

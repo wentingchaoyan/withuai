@@ -6,43 +6,21 @@ FAQのPVだけでなく、利用者が必要な回答を見つけ、読み、Hug
 
 検索内容は発達・健康に関するセンシティブ情報になり得るため、入力された検索語そのものは送信しない。氏名、メールアドレス、子どもの情報などの個人情報もイベントパラメータに含めない。
 
-## 推奨構成
+## 日英のWeb計測
 
-- アプリのFirebaseプロジェクトにリンクされている既存GA4プロパティを使用する
-- 同じGA4プロパティにWebデータストリームを追加する
-- Web FAQ用の測定IDをHTMLの `HUGMAP_ANALYTICS_CONFIG` に設定する
-- GTMを使う場合は `measurementId` を空にし、`gtmContainerId` だけを設定する
-- GA4とGTMの両方を同時に設定しない（二重計測防止）
+本番の https://withuai.com/ で「同意する」を選んだ後だけ、共通スクリプト
+`assets/js/hugmap-analytics.js` が既存のGA4ウェブストリーム `G-K4L57BBLM7` を読み込む。
+選択は同じブラウザの日英ページで共通。ページ末尾のCookie設定から変更できる。
+計測するのは日英トップ、共通ヘッダーのあるページと日英FAQ一覧。FAQ個別記事や絵本本文、認証ページは対象外。フォーム、写真、URLのハッシュ、検索語はカスタムイベントに含めない。
+広告リンクは utm_source, utm_medium, utm_campaign, utm_content, utm_id に施策名や媒体名だけを設定する。
 
-### GA4を直接利用する場合
+- GA4でホスト名を withuai.com に絞り、ページとスクリーンで閲覧数、イベントで `app_store_click` を見る。人数はユーザー数、延べクリック数はイベント数を使う。
+- `site_language` は ja または en。ボタンの `placement` は header, download, trial_hero, trial_join。ページ内移動やテスト版リンク、FAQ内の `app_cta_click` は含めない。
+- App Store Connect の「獲得 → キャンペーン」で `withuai_web` の初回ダウンロードを確認する。Webのボタン、QR、Safariバナーは共通。QRとバナーはGA4のクリックに含まれず、同意範囲も異なるため、両者を一対一で照合できない。
+- Appleの集計条件は https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/ を参照。
+- Search Console の https://withuai.com/ で検索パフォーマンスを開き、ページで /en/ を含むURLを絞り込む。英語FAQ一覧は /hugmap_faq_public_v1_en.html 。
 
-```html
-<script>
-window.HUGMAP_ANALYTICS_CONFIG = {
-  measurementId: "G-XXXXXXXXXX",
-  gtmContainerId: "",
-  consentDefault: "denied"
-};
-</script>
-<script src="assets/js/hugmap-analytics.js"></script>
-```
-
-### Google Tag Managerを利用する場合
-
-```html
-<script>
-window.HUGMAP_ANALYTICS_CONFIG = {
-  measurementId: "",
-  gtmContainerId: "GTM-XXXXXXX",
-  consentDefault: ""
-};
-</script>
-<script src="assets/js/hugmap-analytics.js"></script>
-```
-
-GTMでは各カスタムイベント名をトリガーにし、同名のGA4イベントタグへ接続する。
-
-## 実装イベント
+## 日本語FAQのイベント
 
 | イベント | 発火条件 | 主なパラメータ |
 |---|---|---|
@@ -76,26 +54,3 @@ GA4の「カスタム定義」で、分析に使う次のイベントパラメ�
 - `percent`
 
 `app_cta_click` は主要イベント（キーイベント）の候補とする。`faq_open` は件数が多くなるため、通常イベントのまま利用する。
-
-## 公開前チェック
-
-1. 本番Webデータストリームの測定IDを確認する
-2. HTML内の空のIDを設定する
-3. GA4 DebugViewまたはGTM Previewで各イベントを確認する
-4. 同じ操作が二重計測されていないことを確認する
-5. 検索語や個人情報が送信されていないことを確認する
-6. プライバシーポリシーと同意管理を実際の運用に合わせる
-7. レビュー用アクセスを本番集計から除外する
-
-## 同意管理
-
-Cookie同意を必要とする運用では、法務・プライバシー方針に合わせて設定する。GA4直接利用時に `consentDefault: "denied"` を指定すると、タグ設定より前にAnalytics Storageを拒否状態にする。GTM利用時はGTM側のConsent Mode設定を使用する。
-
-同意UIで選択が変わったときは、GA4直接利用時に次を呼び出せる。
-
-```js
-HugMapAnalytics.setConsent(true);  // 同意
-HugMapAnalytics.setConsent(false); // 拒否
-```
-
-同意要件は配信地域や利用目的で変わるため、本番公開前に確認すること。
