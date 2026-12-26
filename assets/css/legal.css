@@ -1,0 +1,113 @@
+body {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 2.5rem);
+    color: #2d3142;
+    font: 1rem/1.9 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-size: 0.875rem;
+}
+
+header {
+    border-bottom: 1px solid #e8e4e0;
+}
+
+header img {
+    display: block;
+}
+
+footer {
+    margin-top: 3rem;
+    border-top: 1px solid #e8e4e0;
+}
+
+a {
+    color: #853419;
+    text-underline-offset: 0.2em;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.55;
+    margin: 1.5em 0 0.6em;
+    break-after: avoid;
+}
+
+h1 {
+    font-size: clamp(1.25rem, 4.5vw, 1.875rem);
+    word-break: keep-all;
+    text-wrap: balance;
+}
+
+h2 {
+    margin-top: 2em;
+    font-size: 1.25rem;
+    scroll-margin-top: 1rem;
+}
+
+.terms-content h2 {
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #dedad7;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+.last-updated {
+    font-size: 0.875rem;
+    color: #625954;
+}
+
+details {
+    margin-top: 1.5rem;
+}
+
+.terms-content details {
+    padding: 0 1rem;
+    background: #fff6ef;
+    border-radius: 0.5rem;
+}
+
+summary {
+    padding: 0.65rem 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1rem;
+}
+
+nav a {
+    display: block;
+    padding: 0.35rem 0;
+}
+
+ol, ul {
+    padding-left: 1.6em;
+    margin-top: 0.5em;
+}
+
+li + li {
+    margin-top: 0.4em;
+}
+
+ol ol > li::marker {
+    content: "(" counter(list-item) ") ";
+}
+
+@media print {
+    header, footer, details {
+        display: none;
+    }
+}
