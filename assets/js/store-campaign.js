@@ -4,7 +4,7 @@
   if (location.origin !== 'https://withuai.com') return;
   const fallback = 'withuai_web';
   const key = 'withu.store-source.v1';
-  const tokens = ['ig_paid_2027winter', 'ig_organic', 'local_event', 'partner_referral'];
+  const tokens = ['ig_paid_2027winter', 'ig_organic', 'tiktok_profile_ja', 'tiktok_profile_en', 'local_event', 'partner_referral'];
   const params = new URLSearchParams(location.search);
   const source = (params.get('utm_source') || '').toLowerCase();
   const medium = (params.get('utm_medium') || '').toLowerCase();
@@ -14,6 +14,11 @@
     if (['instagram', 'ig'].includes(source)) {
       if (['paid_social', 'paid-social', 'paid', 'cpc'].includes(medium)) return 'ig_paid_2027winter';
       if (['social', 'organic_social', 'organic', 'bio'].includes(medium)) return 'ig_organic';
+    }
+    if (source === 'tiktok' && medium === 'social') {
+      const name = (params.get('utm_campaign') || '').toLowerCase();
+      if (name === 'profile_ja') return 'tiktok_profile_ja';
+      if (name === 'profile_en') return 'tiktok_profile_en';
     }
     if (['event', 'local_event'].includes(source)) return 'local_event';
     if (['partner', 'partner_referral'].includes(source)) return 'partner_referral';

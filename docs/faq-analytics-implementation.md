@@ -20,6 +20,17 @@ FAQのPVだけでなく、利用者が必要な回答を見つけ、読み、Hug
 - Appleの集計条件は https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/ を参照。
 - Search Console の https://withuai.com/ で検索パフォーマンスを開き、ページで /en/ を含むURLを絞り込む。英語FAQ一覧は /hugmap_faq_public_v1_en.html 。
 
+## TikTokプロフィールからの流入
+
+| プロフィール | 設定するURL | App Store Connect のキャンペーン |
+|---|---|---|
+| @withu_hugmap | `https://withuai.com/?utm_source=tiktok&utm_medium=social&utm_campaign=profile_ja` | `tiktok_profile_ja` |
+| @hugmap_withu_en | `https://withuai.com/en/?utm_source=tiktok&utm_medium=social&utm_campaign=profile_en` | `tiktok_profile_en` |
+
+GA4「トラフィック獲得」でセッションの参照元 / メディアを `tiktok / social` に絞り、セッションのキャンペーン別にセッション数と `app_store_click` を確認する。
+同意後にサイト内で言語を切り替えた場合も、元のプロフィールの識別子を引き継ぐ。リンクを共有する複数の投稿は区別できない。
+Appleには上記の固定値のみをキャンペーンとして渡す。未定義のTikTokキャンペーンは `withuai_web` とする。
+
 ## 2027年冬のサイト流入
 
 日英ともに、広告のリンク先はそれぞれ https://withuai.com/ と https://withuai.com/en/ 。
