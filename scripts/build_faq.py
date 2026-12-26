@@ -92,6 +92,8 @@ html = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">{robots_meta}
 <title>発達の悩み、せんせいに聞いてみて｜HugMap FAQ - With U</title>
 <meta name="description" content="ことば・からだ・こころ・学習・食べること——ダウン症・発達がゆっくりな子の子育てFAQ。国際的な専門機関の公開情報と専門職監修のQ&Aを、分野ごとのせんせいがお届けします。">
+<script src="/assets/js/store-campaign.js?v=3"></script>
+<script defer src="/assets/js/hugmap-analytics.js?v=4"></script>
 <link rel="icon" href="assets/images/favicon.ico">
 <style>
 :root{{--ink:#291712;--grey:#8D8380;--lgrey:#DCD5D2;--purple:#7D2741;--yellow:#D7C862;--orange:#FF511B;--off:#F4F1F0;--card:#fff}}
@@ -169,8 +171,8 @@ h2.sec{{font-size:16px;margin:26px 0 12px}}
       <div class="small">HugMapなら、せんせいたちに24時間いつでも相談できます（無料）</div>
     </div>
     <div class="badges">
-      <a href="services.html"><img src="assets/images/app/badge-app-store.svg" alt="App Store"></a>
-      <a href="services.html"><img src="assets/images/app/badge-google-play.svg" alt="Google Play"></a>
+      <a href="/#wv-start" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-app-store.svg" alt="App Store"></a>
+      <a href="/#android" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-google-play.svg" alt="Google Play"></a>
     </div>
   </div>
 </div>
@@ -212,7 +214,7 @@ function card(x) {{
   const badge = peer ? '<span class="badge src">先輩保護者の声（監修前）</span>'
     : (gold ? '<span class="badge gold">専門職監修</span>'
        : (srcs ? '<span class="badge src">参考: 専門機関の公開情報</span>' : ''));
-  return `<div class="qa"><div class="q" onclick="this.parentNode.classList.toggle('open')">
+  return `<div class="qa" data-code="${{x.faq_code}}"><div class="q" onclick="if(this.parentNode.classList.toggle('open')) window.HugMapAnalytics?.openAnswer(this.parentNode.dataset.code)">
       <span class="av"><img src="${{AV(x.persona)}}" alt=""></span><span>${{esc(x.question)}}</span><span class="car">▶</span></div>
     <div class="a">${{x.media_url ? `<img class="qimg" src="${{x.media_url}}" alt="${{esc(x.question)}}の図解" loading="lazy">` : ""}}${{md(x.answer)}}
       <div class="meta">
@@ -220,7 +222,7 @@ function card(x) {{
         ${{badge}}
         <span class="srcs">${{srcs}}</span>
       </div>
-      <div class="cta"><img src="${{AV(x.persona)}}" alt=""><span>この悩み、続きはアプリで。<b>${{m[0]}}</b>が24時間答えます。 <a href="services.html">HugMapを見る →</a></span></div>
+      <div class="cta"><img src="${{AV(x.persona)}}" alt=""><span>この悩み、続きはアプリで。<b>${{m[0]}}</b>が24時間答えます。 <a href="/#wv-start" data-app-cta data-placement="faq_answer">HugMapを見る →</a></span></div>
     </div></div>`;
 }}
 function render() {{

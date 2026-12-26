@@ -115,8 +115,8 @@ h2.sec{font-size:16px;margin:26px 0 12px}
 @media(max-width:700px){.hero{padding-left:0;padding-right:0}.hero h1,.hero .sub,.hero .kicker{margin-left:16px;margin-right:16px}.hero .lineup{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.hero .lineup::-webkit-scrollbar{display:none}.hero .lineup img{flex:0 0 auto}.tnav{grid-template-columns:repeat(4,1fr);gap:8px}.finder-fields{grid-template-columns:1fr 1fr}.recommend-btn{grid-column:1/-1}.finder-head{display:block}.privacy-note{margin-top:6px;white-space:normal}}
 @media(max-width:440px){.hero h1{font-size:22px}.hero .sub{font-size:12px}.tnav{grid-template-columns:repeat(2,1fr)}.qa .a{padding-left:18px}}
 </style>
-<script src="/assets/js/store-campaign.js?v=2"></script>
-<script defer src="/assets/js/hugmap-analytics.js?v=3"></script>
+<script src="/assets/js/store-campaign.js?v=3"></script>
+<script defer src="/assets/js/hugmap-analytics.js?v=4"></script>
 </head><body>
 <div class="topbar"><a href="story.html"><img src="assets/images/logo/logo.svg" alt="With U"><span>With U</span></a><button class="pocket-trigger" id="pocket-trigger" type="button" aria-label="保存したQ&Aを開く"><img src="assets/images/persona/persona_pocket.png" alt=""><span>ポーチ</span><span class="pocket-count" id="pocket-count">0</span></button></div>
 <div class="hero">
@@ -151,8 +151,8 @@ h2.sec{font-size:16px;margin:26px 0 12px}
       <div class="small">HugMapなら、せんせいたちに24時間いつでも相談できます（無料）</div>
     </div>
     <div class="badges">
-      <a href="services.html" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-app-store.svg" alt="App Store"></a>
-      <a href="services.html" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-google-play.svg" alt="Google Play"></a>
+      <a href="/#wv-start" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-app-store.svg" alt="App Store"></a>
+      <a href="/#android" data-app-cta data-placement="faq_footer"><img src="assets/images/app/badge-google-play.svg" alt="Google Play"></a>
     </div>
   </div>
 </div>
@@ -161,7 +161,7 @@ h2.sec{font-size:16px;margin:26px 0 12px}
     <div class="pocket-head"><img src="assets/images/persona/persona_pocket.png" alt="ぽけっとさんのポケット"><div><h2 id="pocket-title">ぽけっとさんのポーチ</h2><p>あとで読みたい答えを、この端末にしまいます。</p></div><button class="pocket-close" id="pocket-close" type="button" aria-label="ポーチを閉じる">×</button></div>
     <div class="storage-note"><b>Web版では、このブラウザに一時保存されます。</b><br>履歴・サイトデータの削除やブラウザの設定により、消えることがあります。アプリなら、アカウントに紐づけて継続して保存できます。</div>
     <div id="pocket-content"></div>
-    <div class="pocket-app"><b>アプリなら、記録と一緒に残せます</b><span>ためすことや相談も、ひとつのポーチへ。</span><a href="services.html?source=faq_pocket" data-pocket-app>HugMapを見る →</a></div>
+    <div class="pocket-app"><b>アプリなら、記録と一緒に残せます</b><span>ためすことや相談も、ひとつのポーチへ。</span><a href="/#wv-start" data-pocket-app>HugMapを見る →</a></div>
   </div>
 </div>
 <div class="pocket-toast" id="pocket-toast" role="status" aria-live="polite"></div>
@@ -303,7 +303,7 @@ function card(x) {
         <a class="permalink" href="faq/${x.faq_code.toLowerCase()}.html">個別ページ</a>
       </div>
       <div class="answer-actions"><button class="pocket-save${isPocketed(x.faq_code) ? " saved" : ""}" type="button" data-code="${encodeURIComponent(x.faq_code)}" aria-pressed="${isPocketed(x.faq_code)}">${isPocketed(x.faq_code) ? "✓ ポーチに保存済み" : "♡ ポーチにしまう"}</button><div class="feedback"><span>役に立った？</span><button type="button" data-feedback="yes" data-faq-code="${encodeURIComponent(x.faq_code)}" data-persona="${x.persona}">はい</button><button type="button" data-feedback="no" data-faq-code="${encodeURIComponent(x.faq_code)}" data-persona="${x.persona}">いいえ</button></div></div>
-      <div class="cta"><img src="${AV(x.persona)}" alt=""><span>この悩み、続きはアプリで。<b>${m[0]}</b>が24時間答えます。 <a href="services.html" data-app-cta data-placement="faq_answer" data-faq-code="${encodeURIComponent(x.faq_code)}" data-persona="${x.persona}">HugMapを見る →</a></span></div>
+      <div class="cta"><img src="${AV(x.persona)}" alt=""><span>この悩み、続きはアプリで。<b>${m[0]}</b>が24時間答えます。 <a href="/#wv-start" data-app-cta data-placement="faq_answer" data-faq-code="${encodeURIComponent(x.faq_code)}" data-persona="${x.persona}">HugMapを見る →</a></span></div>
     </div></div>`;
 }
 function faqParams(x) {
@@ -488,8 +488,6 @@ document.addEventListener("click", e => {
     window.HugMapAnalytics?.track("source_link_click", {faq_code:decodeURIComponent(source.dataset.faqCode),persona:source.dataset.persona,source_domain:domain});
     return;
   }
-  const appCta = e.target.closest("[data-app-cta], [data-pocket-app]");
-  if (appCta) window.HugMapAnalytics?.track("app_cta_click", {placement:appCta.dataset.placement||"faq_pocket",faq_code:appCta.dataset.faqCode ? decodeURIComponent(appCta.dataset.faqCode) : "",persona:appCta.dataset.persona||""});
 });
 window.addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;

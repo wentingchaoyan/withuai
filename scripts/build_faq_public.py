@@ -253,9 +253,12 @@ def build_faq_detail(row, lang, has_translation):
     }
     source_section = "" if peer else f"""<div class="sources"><b>{labels['sources']}：</b>{source_html}</div>"""
     schema_json = json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/")
-    service_prefix = "../" if is_ja else "../../"
+    download = "/#wv-start" if is_ja else "/en/#wv-start"
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="hugmap-faq" content="{html_lib.escape(code, quote=True)}">
+<script src="/assets/js/store-campaign.js?v=3"></script>
+<script defer src="/assets/js/hugmap-analytics.js?v=4"></script>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <title>{html_lib.escape(question)}｜HugMap FAQ</title>
 <meta name="description" content="{html_lib.escape(description, quote=True)}">
@@ -265,7 +268,7 @@ def build_faq_detail(row, lang, has_translation):
 <link rel="icon" href="{asset_prefix}/images/logo/favicon/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{schema_json}</script>
 <style>:root{{--ink:#291712;--muted:#786d68;--line:#e4ddda;--purple:#7d2741;--orange:#ff511b;--off:#f4f1f0}}*{{box-sizing:border-box}}body{{margin:0;background:var(--off);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85}}header{{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}}header a{{color:var(--ink);font-weight:800;text-decoration:none}}main{{max-width:780px;margin:36px auto;padding:0 18px}}.crumb{{font-size:12px;color:var(--muted);margin-bottom:18px}}.crumb a{{color:var(--purple)}}article{{background:#fff;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 8px 30px rgba(41,23,18,.06)}}.category{{color:var(--orange);font-size:12px;font-weight:800}}h1{{font-size:clamp(22px,4vw,32px);line-height:1.45;margin:8px 0 24px}}.answer{{font-size:16px}}.trust{{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:12px;color:var(--muted)}}.trust b{{color:var(--ink)}}.sources{{margin-top:8px}}.sources a{{color:var(--purple)}}.notice{{margin-top:20px;padding:13px;background:var(--off);border-radius:10px;font-size:11px;color:var(--muted)}}.cta{{display:block;margin-top:24px;border-radius:999px;background:var(--orange);color:#fff;text-align:center;padding:12px 18px;font-weight:800;text-decoration:none}}footer{{max-width:780px;margin:24px auto 50px;padding:0 18px;color:var(--muted);font-size:11px}}</style></head><body>
-<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}{source_section}{related_html}</section><div class="notice">{labels['disclaimer']}</div><a class="cta" href="{service_prefix}services.html?source=faq_detail&amp;faq={html_lib.escape(code, quote=True)}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
+<header><a href="{index_href}">HugMap FAQ</a></header><main><nav class="crumb"><a href="{index_href}">{labels['back']}</a> / {html_lib.escape(category)}</nav><article><div class="category">{html_lib.escape(category)}</div><h1>{html_lib.escape(question)}</h1><div class="answer">{answer_html(answer)}</div><section class="trust"><b>{labels['review']}：</b>{status}{source_section}{related_html}</section><div class="notice">{labels['disclaimer']}</div><a class="cta" data-app-cta data-placement="faq_detail" href="{download}">{labels['cta']}</a></article></main><footer>© WITH U INC · FAQ ID: {html_lib.escape(code)}</footer></body></html>'''
 
 
 def write_seo_pages(rows, lang):

@@ -6,6 +6,7 @@
   const preference = 'withu.analytics.v1';
   const lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
   const english = lang === 'en';
+  const detail = document.querySelector('meta[name="hugmap-faq"]')?.content;
   let enabled = false;
   let initialized = false;
 
@@ -20,7 +21,8 @@
     return {
       page_location: page.href,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
-      page_title: document.title,
+      page_title: detail ? 'HugMap FAQ ' + detail : document.title,
+      ...(detail ? window.WithUStore?.question : {}),
       site_language: lang
     };
   }
@@ -34,6 +36,7 @@
       return;
     }
     initialized = true;
+    if (detail) window.WithUStore?.selectFaq(detail);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', {
@@ -49,6 +52,7 @@
     script.referrerPolicy = 'origin';
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(script);
+    if (detail) track('faq_open', {faq_code:detail, placement:'faq_detail'});
   }
 
   function stop() {
@@ -63,14 +67,24 @@
 
   function track(name, params = {}) {
     if (!enabled) return;
+    if (['faq_open','faq_pocket_open','app_cta_click'].includes(name) && params.faq_code) {
+      window.WithUStore?.selectFaq(params.faq_code);
+    }
     const values = { send_to: id, site_language: lang };
+    const question = window.WithUStore?.question;
+    if (question && (name === 'app_store_click' || name === 'app_cta_click' || params.faq_code === question.faq_code)) {
+      Object.assign(values, question);
+    }
     for (const [key, value] of Object.entries(params)) {
       if (value == null || value === '') continue;
       values[key] = typeof value === 'string' ? value.slice(0, 100) : value;
     }
     window.gtag('event', name, values);
   }
-  window.HugMapAnalytics = { track };
+  window.HugMapAnalytics = {
+    track,
+    openAnswer(code) { track('faq_open', {faq_code:code, placement:'faq_answer'}); }
+  };
 
   // A heading must stay in the usable viewport for one continuous second.
   const watched = new Map();
@@ -119,7 +133,16 @@
   // Only direct store links count. Desktop jumps to #wv-start and TestFlight don't.
   function storeClick(event) {
     const link = event.target.closest('a[href]');
-    if (!link || link.origin !== 'https://apps.apple.com' || !link.pathname.endsWith('/id6743437199')) return;
+    if (!link) return;
+    if (link.matches('[data-app-cta], [data-pocket-app]')) {
+      track('app_cta_click', {
+        placement:link.dataset.placement || 'faq_pocket',
+        faq_code:detail || link.closest('.qa')?.dataset.code,
+        persona:link.dataset.persona
+      });
+      return;
+    }
+    if (link.origin !== 'https://apps.apple.com' || !link.pathname.endsWith('/id6743437199')) return;
     const placement = link.closest('header') ? 'header' :
       link.closest('#public-app') ? 'download' : link.closest('.hero') ? 'trial_hero' : 'trial_join';
     track('app_store_click', {
